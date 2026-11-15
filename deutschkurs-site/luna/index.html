@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff7eb6">
+<link rel="icon" href="icon-192.png">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Luna lernt Deutsch</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;color:#4a154b;font-family:system-ui,Roboto,sans-serif;overflow:hidden}
+body{background:linear-gradient(160deg,#ffd6ec,#e9d5ff 55%,#cfe8ff)}
+#app{height:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;padding:10px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;padding:4px 2px 10px}
+.top button{background:none;border:0;font-size:26px;padding:4px 10px;color:#4a154b}
+.pill{background:#ffffffaa;border-radius:20px;padding:5px 11px;margin-left:5px}
+.scroll{flex:1;overflow-y:auto;padding-bottom:20px}
+h1{font-size:28px;margin:6px 0;text-align:center}
+h2{font-size:20px;margin:0 0 8px}
+.sub{text-align:center;opacity:.85;margin:0 0 10px}
+.land{border-radius:22px;padding:12px;margin-bottom:12px;background:#ffffff99}
+.land.locked{opacity:.5}
+.ms{display:flex;gap:8px}
+.m{flex:1;border:0;border-radius:16px;padding:10px 2px;font-size:13px;font-weight:700;color:#fff;background:#ff5fa8}
+.m.done{background:#a56eff}.m.lock{background:#c9b8d6}
+.m span{display:block;font-size:30px}
+.big{display:block;width:100%;border:0;border-radius:20px;padding:16px;margin:10px 0;font-size:21px;font-weight:800;color:#fff;background:#ff5fa8}
+.big.alt{background:#a56eff}.big.grn{background:#35c9a5}.big.yel{background:#ffb72e}
+.card{background:#fff;border-radius:26px;padding:22px 14px;text-align:center;margin:10px 0;box-shadow:0 6px 0 #f3b6d8}
+.card .e{font-size:110px;line-height:1.1}
+.card .de{font-size:36px;font-weight:800;margin-top:6px;color:#d6257f}
+.card .en{font-size:20px;opacity:.65}
+.q{text-align:center;font-size:32px;font-weight:800;margin:12px 0 4px;color:#d6257f}
+.qs{text-align:center;opacity:.85;margin-bottom:10px;font-size:17px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.o{border:0;border-radius:20px;padding:12px 6px;background:#fff;color:#4a154b;font-size:16px;font-weight:700;min-height:120px;box-shadow:0 5px 0 #f3b6d8}
+.o .e{font-size:64px;display:block}
+.o.ok{background:#b8ffd9}.o.no{background:#ffc2c2}
+.bar{height:12px;background:#ffffff99;border-radius:6px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:#ff5fa8;transition:width .3s}
+.luna{display:flex;gap:10px;align-items:center;background:#ffffffaa;border-radius:20px;padding:10px;margin:8px 0;font-size:16px}
+.luna b{font-size:46px}
+#sky{position:relative;flex:1;overflow:hidden;border-radius:22px;background:linear-gradient(#bfe3ff,#ffe3f3)}
+.bal{position:absolute;width:92px;height:108px;border-radius:50% 50% 48% 48%;border:0;font-size:46px;box-shadow:inset -8px -10px 0 #0002}
+.bal.pop{transform:scale(1.6);opacity:0;transition:.3s}
+.fin{text-align:center;font-size:80px;margin:10px 0}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.row b{flex:0 0 100%;font-size:15px}
+.sw{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d9b3e6;padding:0;font-size:24px;background:#fff}
+.sw.sel{box-shadow:0 0 0 4px #ff5fa8}
+.sw.lk{opacity:.45}
+#pg{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;background:#fff;padding:5px;border-radius:14px;touch-action:none}
+#pg div{aspect-ratio:1;background:#f7eefc;border-radius:4px;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.dot{display:inline-block;width:.9em;height:.9em;border-radius:50%;border:3px solid #0002;vertical-align:middle}
+small{opacity:.75}
+</style>
+</head>
+<body>
+<div id="app"><div style="padding:30px;font-size:18px;line-height:1.5"><b>Luna lernt Deutsch wird geladen …</b><br><br>Bleibt dieser Text stehen, blockiert der Browser das Programm (JavaScript ist für diese Datei gesperrt).</div></div>
+<script>window.onerror=function(m,s,l){document.getElementById("app").innerHTML='<div style="padding:30px;font-size:18px">Fehler: '+m+' (Zeile '+l+')</div>'}</script>
+<script>
+// ---------- Course content: [emoji, German, English] ----------
+const dot=c=>`<i class="dot" style="background:${c}"></i>`;
+const P=[
+{n:"Einhornland",e:"🦄",m:[
+ {t:"Hello",e:"👋",w:[["👋","Hallo","Hello"],["🌅","Guten Morgen","Good morning"],["🌙","Gute Nacht","Good night"],["🚪","Tschüss","Bye"],["🙏","Danke","Thank you"]]},
+ {t:"Magic",e:"🌈",w:[["🦄","das Einhorn","unicorn"],["🌈","der Regenbogen","rainbow"],["⭐","der Stern","star"],["👑","die Krone","crown"],["🧚","die Fee","fairy"]]},
+ {t:"Yes & no",e:"👍",w:[["👍","Ja","Yes"],["👎","Nein","No"],["🎁","Bitte","Please"],["😀","gut","good"],["🎉","Super!","Great!"]]},
+ {t:"Princess",e:"👸",w:[["👸","die Prinzessin","princess"],["🏰","das Schloss","castle"],["🌟","der Zauberstab","magic wand"],["💖","das Herz","heart"],["🦋","der Schmetterling","butterfly"]]}
+]},
+{n:"Farbenland",e:"🎨",m:[
+ {t:"Colours 1",e:"🎀",w:[[dot("#ff7eb6"),"rosa","pink"],[dot("#a56eff"),"lila","purple"],[dot("#ff4d4d"),"rot","red"],[dot("#4d8dff"),"blau","blue"],[dot("#ffd23f"),"gelb","yellow"]]},
+ {t:"Colours 2",e:"🌈",w:[[dot("#3ecf7a"),"grün","green"],[dot("#ff9838"),"orange","orange"],[dot("#ffffff"),"weiß","white"],[dot("#333333"),"schwarz","black"],[dot("#8a5a2b"),"braun","brown"]]},
+ {t:"Painting",e:"🖌️",w:[["🖌️","der Pinsel","paintbrush"],["🖍️","der Stift","crayon"],["📄","das Papier","paper"],["🖼️","das Bild","picture"],["🎨","malen","to paint"]]},
+ {t:"Pretty",e:"✨",w:[["✨","schön","beautiful"],["🎊","bunt","colourful"],["🐘","groß","big"],["🐜","klein","small"],["💕","Ich mag das","I like that"]]}
+]},
+{n:"Kleiderland",e:"👗",m:[
+ {t:"Dress up",e:"👗",w:[["👗","das Kleid","dress"],["👠","der Schuh","shoe"],["👒","der Hut","hat"],["👜","die Tasche","bag"],["🎀","die Schleife","bow"]]},
+ {t:"Clothes",e:"👕",w:[["👕","das T-Shirt","T-shirt"],["👖","die Hose","trousers"],["🧥","die Jacke","jacket"],["🧦","die Socke","sock"],["🧣","der Schal","scarf"]]},
+ {t:"Sparkle",e:"💍",w:[["💍","der Ring","ring"],["📿","die Kette","necklace"],["🕶️","die Brille","glasses"],["💎","der Diamant","diamond"],["⌚","die Uhr","watch"]]},
+ {t:"My doll",e:"🎎",w:[["🎎","die Puppe","doll"],["👚","anziehen","to get dressed"],["💃","tanzen","to dance"],["🛍️","einkaufen","to go shopping"],["😍","hübsch","pretty"]]}
+]},
+{n:"Familienland",e:"👨‍👩‍👧",m:[
+ {t:"Family",e:"👩",w:[["👩","die Mama","mom"],["👨","der Papa","dad"],["👵","die Oma","grandma"],["👴","der Opa","grandpa"],["👦","der Bruder","brother"]]},
+ {t:"Love",e:"❤️",w:[["👧","das Mädchen","girl"],["👶","das Baby","baby"],["👭","die Freundin","friend"],["❤️","Ich hab dich lieb","I love you"],["🤗","die Umarmung","hug"]]},
+ {t:"Feelings",e:"😊",w:[["😊","glücklich","happy"],["😢","traurig","sad"],["😴","müde","tired"],["😡","wütend","angry"],["😂","lustig","funny"]]},
+ {t:"I need…",e:"🍽️",w:[["🍽️","Ich habe Hunger","I am hungry"],["🥤","Ich habe Durst","I am thirsty"],["🆘","Hilfe!","Help!"],["🚽","Ich muss mal","I need the toilet"],["🤷","Ich weiß nicht","I don't know"]]}
+]},
+{n:"Zahlenland",e:"🔢",m:[
+ {t:"1 to 5",e:"🖐️",w:[["1️⃣","eins","one"],["2️⃣","zwei","two"],["3️⃣","drei","three"],["4️⃣","vier","four"],["5️⃣","fünf","five"]]},
+ {t:"6 to 10",e:"🔟",w:[["6️⃣","sechs","six"],["7️⃣","sieben","seven"],["8️⃣","acht","eight"],["9️⃣","neun","nine"],["🔟","zehn","ten"]]},
+ {t:"My face",e:"👁️",w:[["🖐️","die Hand","hand"],["🦶","der Fuß","foot"],["👁️","das Auge","eye"],["👃","die Nase","nose"],["👄","der Mund","mouth"]]},
+ {t:"My body",e:"💪",w:[["👂","das Ohr","ear"],["🦷","der Zahn","tooth"],["💇","die Haare","hair"],["🦵","das Bein","leg"],["💪","der Arm","arm"]]}
+]},
+{n:"Tierland",e:"🐱",m:[
+ {t:"Pets",e:"🐶",w:[["🐶","der Hund","dog"],["🐱","die Katze","cat"],["🐰","der Hase","bunny"],["🐴","das Pferd","horse"],["🐦","der Vogel","bird"]]},
+ {t:"Forest",e:"🦊",w:[["🐭","die Maus","mouse"],["🐟","der Fisch","fish"],["🐻","der Bär","bear"],["🦊","der Fuchs","fox"],["🦉","die Eule","owl"]]},
+ {t:"Garden",e:"🌷",w:[["🌷","die Blume","flower"],["🌳","der Baum","tree"],["☀️","die Sonne","sun"],["🌧️","der Regen","rain"],["🌕","der Mond","moon"]]},
+ {t:"Farm",e:"🐄",w:[["🐄","die Kuh","cow"],["🐷","das Schwein","pig"],["🐑","das Schaf","sheep"],["🐔","das Huhn","chicken"],["🦆","die Ente","duck"]]}
+]},
+{n:"Leckerland",e:"🍰",m:[
+ {t:"Fruit & bread",e:"🍓",w:[["🍎","der Apfel","apple"],["🍌","die Banane","banana"],["🍓","die Erdbeere","strawberry"],["🍞","das Brot","bread"],["🧀","der Käse","cheese"]]},
+ {t:"Sweets",e:"🍦",w:[["🍰","der Kuchen","cake"],["🍦","das Eis","ice cream"],["🍫","die Schokolade","chocolate"],["🍪","der Keks","cookie"],["🍬","das Bonbon","sweet"]]},
+ {t:"Drinks",e:"🥛",w:[["💧","das Wasser","water"],["🥛","die Milch","milk"],["🍹","der Saft","juice"],["🍵","der Tee","tea"],["😋","lecker","yummy"]]},
+ {t:"Dinner",e:"🍝",w:[["🍕","die Pizza","pizza"],["🍝","die Nudeln","pasta"],["🥚","das Ei","egg"],["🥕","die Karotte","carrot"],["🍴","essen","to eat"]]}
+]},
+{n:"Spielland",e:"🎠",m:[
+ {t:"Toys",e:"🧸",w:[["🧸","der Teddy","teddy"],["⚽","der Ball","ball"],["🎈","der Ballon","balloon"],["📕","das Buch","book"],["🎁","das Geschenk","present"]]},
+ {t:"Let's go",e:"🏃",w:[["🎵","singen","to sing"],["🏃","laufen","to run"],["🦘","springen","to jump"],["😴","schlafen","to sleep"],["🎲","spielen","to play"]]},
+ {t:"At home",e:"🏠",w:[["🏠","das Haus","house"],["🛏️","das Bett","bed"],["🚪","die Tür","door"],["🛋️","das Sofa","sofa"],["🛁","die Badewanne","bathtub"]]},
+ {t:"Chatting",e:"💬",w:[["❓","Was ist das?","What is that?"],["🙋","Ich auch!","Me too!"],["🔁","Noch mal!","Again!"],["👀","Schau mal!","Look!"],["🏁","Fertig!","Done!"]]}
+]}];
+const COL=[["rosa","#ff7eb6"],["lila","#a56eff"],["rot","#ff4d4d"],["blau","#4d8dff"],["gelb","#ffd23f"],["grün","#3ecf7a"],["orange","#ff9838"],["weiß","#ffffff"],["schwarz","#333333"],["braun","#8a5a2b"]];
+const HAIR=[["blond","#f6d77a"],["braun","#8a5a2b"],["schwarz","#222222"],["rot","#d9482b"],["rosa","#ff7eb6"],["lila","#a56eff"]];
+const ACC=[["👑","die Krone"],["🎀","die Schleife"],["👒","der Hut"],["🕶️","die Brille"],["👜","die Tasche"],["🌟","der Zauberstab"],["🦋","der Schmetterling"],["📿","die Kette"]];
+const STAMP=[["🦄","das Einhorn"],["🌈","der Regenbogen"],["⭐","der Stern"],["💖","das Herz"],["🦋","der Schmetterling"],["🌷","die Blume"]];
+const PRAISE=["Super!","Sehr gut!","Richtig!","Toll!","Wunderbar!","Genau!"];
+
+// ---------- State ----------
+let S={done:{},hearts:5,own:{},doll:{dress:0,shoes:1,hair:0,acc:{}},art:{},last:"",streak:0};
+try{const x=JSON.parse(localStorage.getItem("ml1"));if(x)S=Object.assign(S,x)}catch(e){}
+function save(){try{localStorage.setItem("ml1",JSON.stringify(S))}catch(e){}}
+const $=document.getElementById("app");
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const key=(p,m)=>p+"-"+m;
+const stars=()=>Object.values(S.done).reduce((a,b)=>a+b,0);
+const known=()=>{let n=0;P.forEach((pl,p)=>pl.m.forEach((ms,m)=>{if(key(p,m) in S.done)n+=ms.w.length}));return n};
+
+// ---------- Sound ----------
+function speak(t,lang,keep){try{lang=lang||"de";const u=new SpeechSynthesisUtterance(t);u.lang=lang==="de"?"de-DE":"en-US";u.rate=lang==="de"?.8:.95;
+ const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-").startsWith(lang));if(v)u.voice=v;
+ if(!keep)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let AC;function beep(f,d,ty){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=ty||"sine";o.frequency.value=f;o.connect(g);g.connect(AC.destination);
+ g.gain.setValueAtTime(.15,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const good=()=>{beep(784,.12);setTimeout(()=>beep(1175,.2),110)};
+const bad=()=>beep(220,.25,"triangle");
+
+function hdr(back){return `<div class="top"><span>${back?`<button onclick="home()">←</button>`:"🦄 Luna lernt Deutsch"}</span>
+<span><span class="pill">⭐ ${stars()}</span><span class="pill">💖 ${S.hearts}</span></span></div>`}
+
+// ---------- Home ----------
+function unlocked(p,m){if(m>0)return key(p,m-1) in S.done;if(p===0)return true;return key(p-1,P[p-1].m.length-1) in S.done}
+function home(){clearInterval(G.timer);const any=Object.keys(S.done).length>0;
+ let h=hdr()+`<div class="scroll"><div class="luna"><b>🦄</b><span>Hallo! I am <b style="font-size:16px">Luna</b>. I only speak German. Come with me over the rainbow!<br>📚 You know <b style="font-size:16px">${known()}</b> German words.</span></div>
+ <div class="ms"><button class="big alt" style="margin:0 0 12px" onclick="doll()">👗 Dress Mia</button><button class="big grn" style="margin:0 0 12px" onclick="paint()">🎨 Paint</button></div>`;
+ P.forEach((pl,p)=>{const open=unlocked(p,0);
+  h+=`<div class="land ${open?"":"locked"}"><h2>${pl.e} ${pl.n} ${open?"":"🔒"}</h2><div class="ms">`;
+  pl.m.forEach((ms,m)=>{const d=S.done[key(p,m)],u=unlocked(p,m);
+   h+=`<button class="m ${d?"done":u?"":"lock"}" ${u?`onclick="startMission(${p},${m})"`:""}><span>${u?ms.e:"🔒"}</span>${ms.t}<br>${d?"⭐".repeat(d):"&nbsp;"}</button>`});
+  h+=`</div>${pl.m.every((_,m)=>key(p,m) in S.done)?"":`<button class="m" style="width:100%;margin-top:8px;background:#35c9a5" onclick="ptest(${p})">⚡ I know this already – test</button>`}</div>`});
+ h+=`<button class="big yel" onclick="${any?"startGame()":"alert('Finish your first lesson to unlock!')"}">🎈 Balloon Pop ${any?"":"🔒"}</button>
+ <button class="big" onclick="${any?"review()":"alert('Finish your first lesson to unlock!')"}">🔁 Quick review ${any?"":"🔒"}</button>
+ <p class="sub"><small>Grown-ups: for sound, install the German voice under Android Settings → Text-to-speech.</small></p></div>`;
+ $.innerHTML=h}
+
+// ---------- Lesson ----------
+let M={};
+function startMission(p,m){M={p,m,ms:P[p].m[m],i:0,miss:0,q:[],n:0};learn()}
+function pickWords(all,n){const seen={},w=[];sh(all).forEach(x=>{if(w.length<n&&!seen[x[0]]&&!seen[x[1]]&&!seen[x[2]]){seen[x[0]]=seen[x[1]]=seen[x[2]]=1;w.push(x)}});return w}
+function review(){const all=[];P.forEach((pl,p)=>pl.m.forEach((ms,m)=>{if(key(p,m) in S.done)all.push(...ms.w)}));
+ const w=pickWords(all,6);if(w.length<4)return;M={review:1,ms:{w},i:w.length-1,miss:0,q:[],n:0};nextLearn()}
+function ptest(p){const w=pickWords(P[p].m.flatMap(ms=>ms.w),10);M={test:p,ms:{w},i:w.length-1,miss:0,q:[],n:0};nextLearn()}
+function say(){const w=M.ms.w[M.i];speak(w[1]);speak(w[2],"en",1);speak(w[1],"de",1)}
+function learn(){const w=M.ms.w[M.i];say();
+ $.innerHTML=hdr(1)+`<div class="bar"><i style="width:${M.i/M.ms.w.length*100}%"></i></div>
+ <div class="card" onclick="say()"><div class="e">${w[0]}</div><div class="de">${w[1]}</div><div class="en">${w[2]}</div><div style="font-size:30px;margin-top:8px">🔊</div></div>
+ <button class="big" onclick="nextLearn()">${M.i<M.ms.w.length-1?"➡️":"Let's play! 🦄"}</button>`}
+function nextLearn(){if(++M.i<M.ms.w.length)return learn();
+ const ty=["pic","yn","listen","de"],w=M.ms.w;
+ M.q=sh(w).map((x,i)=>({ty:ty[i%4],w:x}));
+ if(M.test==null)M.q=M.q.concat(sh(w).map((x,i)=>({ty:ty[(i+2)%4],w:x})));
+ M.tot=M.q.length;M.n=0;ask()}
+function ask(){if(!M.q.length)return finish();
+ const q=M.q[0];M.cur=q;M.lock=0;if(q.ty!=="de")speak(q.w[1]);
+ let h=hdr(1)+`<div class="bar"><i style="width:${M.n/M.tot*100}%"></i></div>`;
+ if(q.ty==="yn"){const others=M.ms.w.filter(x=>x!==q.w);M.shown=Math.random()<.5?q.w:others[Math.random()*others.length|0];
+  h+=`<div class="card" onclick="speak(M.cur.w[1])"><div class="e">${M.shown[0]}</div><div style="font-size:30px">🔊</div></div><div class="qs">Listen to Luna. Is this the right picture?</div>
+  <div class="opts"><button class="o" id="o1" onclick="yn(1)"><span class="e">✅</span>Ja</button><button class="o" id="o0" onclick="yn(0)"><span class="e">❌</span>Nein</button></div>`;
+  return $.innerHTML=h}
+ const opts=sh([q.w,...sh(M.ms.w.filter(x=>x!==q.w)).slice(0,3)]);M.opts=opts;
+ if(q.ty==="de"){h+=`<div class="card" style="padding:10px"><div class="e" style="font-size:80px">${q.w[0]}</div><div class="en">${q.w[2]}</div></div><div class="qs">How does Luna say it?</div><div class="opts">`+opts.map((o,i)=>`<button class="o" style="min-height:70px;font-size:20px" id="o${i}" onclick="pick(${i})">${o[1]}</button>`).join("")+`</div>`;return $.innerHTML=h}
+ h+=q.ty==="pic"?`<div class="q" onclick="speak(M.cur.w[1])">${q.w[1]} 🔊</div>`:`<div class="q" onclick="speak(M.cur.w[1])" style="font-size:70px">🔊</div>`;
+ h+=`<div class="qs">Tap the right picture</div><div class="opts">`+opts.map((o,i)=>`<button class="o" id="o${i}" onclick="pick(${i})"><span class="e">${o[0]}</span>${o[2]}</button>`).join("")+`</div>`;
+ $.innerHTML=h}
+function right(el){M.lock=1;el.classList.add("ok");good();const de=M.cur.ty==="de";if(de)speak(M.cur.w[1]);M.q.shift();M.n++;setTimeout(ask,de?1300:700)}
+function wrong(el){const q=M.cur;el.classList.add("no");bad();if(!q.again){q.again=1;M.miss++;M.q.push({ty:q.ty==="yn"?"pic":q.ty,w:q.w,again:1});M.tot++}}
+function pick(i){if(M.lock)return;const el=document.getElementById("o"+i);if(M.opts[i]===M.cur.w)right(el);else wrong(el)}
+function yn(a){if(M.lock)return;const el=document.getElementById("o"+a),truth=M.shown===M.cur.w?1:0;
+ if(a===truth)right(el);else{wrong(el);M.lock=1;M.q.shift();M.n++;setTimeout(ask,900)}}
+function finish(){if(M.test!=null)return testEnd();
+ const st=M.miss===0?3:M.miss<=2?2:1;let earn=2;
+ if(!M.review){const k=key(M.p,M.m),first=!(k in S.done);S.done[k]=Math.max(S.done[k]||0,st);earn=first?4:1}S.hearts+=earn;
+ const d=new Date().toDateString();if(S.last!==d){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=d}
+ save();const pr=PRAISE[Math.random()*PRAISE.length|0];speak(pr);good();
+ $.innerHTML=hdr(1)+`<div class="scroll"><div class="fin">🦄🌈</div><h1>${pr}</h1>
+ <h1>${"⭐".repeat(st)}</h1><p class="sub">You earned 💖 ${earn} hearts</p>
+ <button class="big" onclick="home()">🌈 More lessons</button>
+ <button class="big alt" onclick="doll()">👗 Dress Mia</button>
+ <button class="big grn" onclick="paint()">🎨 Paint</button>
+ <button class="big yel" onclick="startGame()">🎈 Balloon Pop</button></div>`}
+function testEnd(){const p=M.test,ok=M.miss<=2;
+ if(ok){P[p].m.forEach((_,m)=>{const k=key(p,m);S.done[k]=Math.max(S.done[k]||0,1)});S.hearts+=5;save();good();speak("Super!")}
+ $.innerHTML=hdr(1)+`<div class="fin">${ok?"⚡":"🌱"}</div><h1>${ok?"Test passed!":"Not yet!"}</h1>
+ <p class="sub">${ok?`${P[p].n} is complete and the next land is open. You earned 💖 5 hearts.`:`${M.miss} mistakes – 2 are allowed. Play the lessons in ${P[p].n} or try again.`}</p>
+ <button class="big" onclick="home()">🌈 Back</button>${ok?"":`<button class="big alt" onclick="ptest(${p})">Try again</button>`}`}
+
+// ---------- Balloon Pop ----------
+let G={};const BC=["#ff7eb6","#a56eff","#ffd23f","#6fd3ff","#7be0b0"];
+function startGame(){const sets=[];P.forEach((pl,p)=>pl.m.forEach((ms,m)=>{if(key(p,m) in S.done)sets.push(ms.w)}));
+ if(!sets.length)return home();clearInterval(G.timer);G={sets,round:0,hits:0,timer:0};
+ $.innerHTML=hdr(1)+`<div class="q" id="gq"></div><div class="qs" id="gs"></div><div id="sky"></div>`;wave()}
+function wave(){clearInterval(G.timer);const sky=document.getElementById("sky");if(!sky)return;
+ if(G.round>=8){const earn=Math.floor(G.hits/2);S.hearts+=earn;save();speak("Super!");
+  return $.innerHTML=hdr(1)+`<div class="fin">🎈</div><h1>${G.hits} / 8</h1><p class="sub">You earned 💖 ${earn} hearts</p>
+  <button class="big yel" onclick="startGame()">Play again</button><button class="big alt" onclick="doll()">👗 Dress Mia</button><button class="big" onclick="home()">🌈 Back</button>`}
+ G.round++;const set=G.sets[Math.random()*G.sets.length|0],three=sh(set).slice(0,3),tg=three[Math.random()*3|0];G.over=0;
+ document.getElementById("gq").textContent=tg[1]+" 🔊";document.getElementById("gq").onclick=()=>speak(tg[1]);
+ document.getElementById("gs").textContent=`Pop the right balloon!  ${G.round}/8  💥 ${G.hits}`;speak(tg[1]);
+ sky.innerHTML="";const W=sky.clientWidth,H=sky.clientHeight;
+ three.forEach((w,i)=>{const b=document.createElement("button");b.className="bal";b.innerHTML=w[0];b.style.background=BC[(G.round+i)%5];
+  b.style.left=(i*(W-92)/2)+"px";b.dataset.y=H+i*50;b.style.top=b.dataset.y+"px";b.onclick=()=>{if(G.over)return;
+   if(w===tg){G.over=1;G.hits++;good();b.classList.add("pop");setTimeout(wave,500)}else{bad();b.style.opacity=.3}};sky.appendChild(b)});
+ const speed=Math.max(.9,H/380);
+ G.timer=setInterval(()=>{if(G.over)return;let end=0;sky.querySelectorAll(".bal").forEach(b=>{const y=+b.dataset.y-speed;b.dataset.y=y;b.style.top=y+"px";if(y<-110)end=1});
+  if(end){G.over=1;setTimeout(wave,300)}},30)}
+
+// ---------- Dress-up doll ----------
+function doll(){clearInterval(G.timer);const D=S.doll,a=D.acc,hc=HAIR[D.hair][1],dc=COL[D.dress][1],sc=COL[D.shoes][1];
+ const head=a[0]?"👑":a[1]?"🎀":a[2]?"👒":"";
+ const svg=`<svg viewBox="0 0 200 290" style="height:36vh;display:block;margin:0 auto">
+ <rect x="54" y="62" width="92" height="96" rx="30" fill="${hc}"/><ellipse cx="100" cy="66" rx="46" ry="46" fill="${hc}"/>
+ <line x1="84" y1="116" x2="56" y2="172" stroke="#ffd9b8" stroke-width="11" stroke-linecap="round"/><line x1="116" y1="116" x2="144" y2="172" stroke="#ffd9b8" stroke-width="11" stroke-linecap="round"/>
+ <rect x="85" y="210" width="10" height="56" fill="#ffd9b8"/><rect x="105" y="210" width="10" height="56" fill="#ffd9b8"/>
+ <ellipse cx="86" cy="270" rx="15" ry="8" fill="${sc}" stroke="#0002"/><ellipse cx="114" cy="270" rx="15" ry="8" fill="${sc}" stroke="#0002"/>
+ <polygon points="82,106 118,106 152,222 48,222" fill="${dc}" stroke="#0002"/><rect x="80" y="140" width="40" height="7" fill="#fff8"/>
+ <circle cx="100" cy="72" r="34" fill="#ffd9b8"/><ellipse cx="100" cy="46" rx="33" ry="14" fill="${hc}"/>
+ <circle cx="88" cy="72" r="4" fill="#4a154b"/><circle cx="112" cy="72" r="4" fill="#4a154b"/><path d="M88 86 Q100 97 112 86" stroke="#d6257f" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <circle cx="80" cy="84" r="5" fill="#ff9ec6" opacity=".7"/><circle cx="120" cy="84" r="5" fill="#ff9ec6" opacity=".7"/>
+ <text x="100" y="40" font-size="40" text-anchor="middle">${head}</text>
+ ${a[3]?`<text x="100" y="83" font-size="34" text-anchor="middle">🕶️</text>`:""}${a[7]?`<text x="100" y="128" font-size="26" text-anchor="middle">📿</text>`:""}
+ ${a[4]?`<text x="150" y="200" font-size="34" text-anchor="middle">👜</text>`:""}${a[5]?`<line x1="56" y1="176" x2="34" y2="128" stroke="#a56eff" stroke-width="5" stroke-linecap="round"/><text x="32" y="130" font-size="28" text-anchor="middle">🌟</text>`:""}
+ ${a[6]?`<text x="170" y="60" font-size="30" text-anchor="middle">🦋</text>`:""}</svg>`;
+ const sw=(list,cur,fn)=>list.map((c,i)=>`<button class="sw ${i===cur?"sel":""}" style="background:${c[1]}" onclick="${fn}(${i})"></button>`).join("");
+ $.innerHTML=hdr(1)+`<div class="scroll">${svg}
+ <div class="row"><b>👗 das Kleid</b>${sw(COL,D.dress,"setDress")}</div>
+ <div class="row"><b>👠 die Schuhe</b>${sw(COL,D.shoes,"setShoes")}</div>
+ <div class="row"><b>💇 die Haare</b>${sw(HAIR,D.hair,"setHair")}</div>
+ <div class="row"><b>✨ New things cost 💖 2 – after that they are yours</b>${ACC.map((c,i)=>`<button class="sw ${a[i]?"sel":""} ${S.own["a"+i]?"":"lk"}" onclick="setAcc(${i})">${c[0]}</button>`).join("")}</div></div>`}
+function setDress(i){S.doll.dress=i;speak("Das Kleid ist "+COL[i][0]);save();doll()}
+function setShoes(i){S.doll.shoes=i;speak("Die Schuhe sind "+COL[i][0]);save();doll()}
+function setHair(i){S.doll.hair=i;speak("Die Haare sind "+HAIR[i][0]);save();doll()}
+function setAcc(i){const a=S.doll.acc;if(!S.own["a"+i]){if(S.hearts<2){bad();speak("Play a lesson to earn more hearts","en");return}S.hearts-=2;S.own["a"+i]=1}
+ if(a[i])delete a[i];else{if(i<3)[0,1,2].forEach(k=>delete a[k]);a[i]=1;speak(ACC[i][1])}
+ save();doll()}
+
+// ---------- Painting ----------
+let brush=0,stamp=-1;
+function paint(){clearInterval(G.timer);let cells="";
+ for(let i=0;i<120;i++){const v=S.art[i];cells+=`<div data-i="${i}" style="${v&&v[0]==="#"?"background:"+v:""}">${v&&v[0]!=="#"?v:""}</div>`}
+ $.innerHTML=hdr(1)+`<div class="scroll"><div id="pg">${cells}</div>
+ <div class="row">${COL.map((c,i)=>`<button class="sw ${stamp<0&&i===brush?"sel":""}" style="background:${c[1]}" onclick="brush=${i};stamp=-1;speak('${c[0]}');paint()"></button>`).join("")}
+ <button class="sw ${brush<0&&stamp<0?"sel":""}" onclick="brush=-1;stamp=-1;paint()">🧽</button></div>
+ <div class="row"><b>Stickers cost 💖 1</b>${STAMP.map((c,i)=>`<button class="sw ${stamp===i?"sel":""}" onclick="stamp=${i};speak('${c[1]}');paint()">${c[0]}</button>`).join("")}</div>
+ <div class="q" style="font-size:24px">${stamp>=0?STAMP[stamp][0]+" "+STAMP[stamp][1]:brush>=0?"🖌️ "+COL[brush][0]:"🧽"}</div>
+ <button class="big alt" onclick="if(confirm('Start a new picture?')){S.art={};save();paint()}">📄 New picture</button></div>`;
+ const g=document.getElementById("pg");
+ const at=(e,down)=>{const el=document.elementFromPoint(e.clientX,e.clientY);if(!el||!el.dataset||el.dataset.i==null||el.parentNode!==g)return;const i=el.dataset.i;
+  if(stamp>=0){if(!down)return;if(S.hearts<1){bad();return}S.hearts--;S.art[i]=STAMP[stamp][0];el.style.background="";el.textContent=STAMP[stamp][0];speak(STAMP[stamp][1])}
+  else if(brush>=0){S.art[i]=COL[brush][1];el.style.background=COL[brush][1];el.textContent=""}
+  else{delete S.art[i];el.style.background="";el.textContent=""}};
+ g.onpointerdown=e=>{e.preventDefault();at(e,1)};g.onpointermove=e=>{if(e.buttons||e.pointerType==="touch")at(e,0)};g.onpointerup=()=>save()}
+
+try{speechSynthesis.getVoices()}catch(e){}
+home();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})</script>
+</body>
+</html>
