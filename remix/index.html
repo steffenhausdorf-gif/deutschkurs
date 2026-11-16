@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#120f24">
+<link rel="icon" href="icon-192.png">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deutsch Remix</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#120f24;color:#f3f1ff;font-family:system-ui,Roboto,sans-serif}
+#app{min-height:100%;max-width:560px;margin:0 auto;padding:12px 14px 40px}
+button{font-family:inherit;cursor:pointer}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 12px}
+.bar b{font-size:20px}
+.ic{background:#ffffff14;border:0;color:#fff;border-radius:12px;font-size:18px;padding:8px 12px}
+.pill{background:#ffffff14;border-radius:20px;padding:6px 11px;font-size:14px;font-weight:700;margin-left:4px;white-space:nowrap}
+h1{font-size:24px;margin:8px 0 2px}
+h2{font-size:18px;margin:0 0 4px}
+p{line-height:1.5;margin:8px 0}
+.mut{opacity:.7;font-size:14px}
+.big{display:block;width:100%;border:0;border-radius:16px;padding:15px;margin:10px 0;font-size:18px;font-weight:800;color:#120f24;background:linear-gradient(90deg,#ff7ac6,#a78bfa)}
+.big.sec{background:#ffffff1c;color:#fff}
+.big:disabled{opacity:.4}
+.world{border-radius:18px;padding:14px;margin:12px 0;background:#1d1936;border-left:6px solid var(--c)}
+.world .lv{float:right;font-size:12px;font-weight:700;background:var(--c);color:#120f24;border-radius:10px;padding:3px 8px}
+.ls{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.l{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:12px;padding:10px 12px;background:#ffffff10;color:#fff;font-size:15px}
+.l i{font-style:normal;font-size:20px}
+.l span{flex:1}
+.l small{opacity:.65;display:block;font-size:12px}
+.l em{font-style:normal;font-size:13px;color:#ffd166;white-space:nowrap}
+.card{background:#1d1936;border-radius:20px;padding:20px 16px;margin:12px 0}
+.card.c{text-align:center}
+.de{font-size:28px;font-weight:800;margin:6px 0}
+.en{font-size:17px;opacity:.75}
+.spk{background:#ffffff18;border:0;color:#fff;border-radius:50%;width:44px;height:44px;font-size:20px}
+.prog{height:8px;background:#ffffff1c;border-radius:5px;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#ff7ac6,#a78bfa);transition:width .3s}
+.q{font-size:22px;font-weight:800;margin:14px 0 4px;line-height:1.35}
+.opts{display:grid;gap:9px;margin-top:14px}
+.o{border:2px solid #ffffff22;border-radius:14px;padding:13px;background:#1d1936;color:#fff;font-size:17px;font-weight:600;text-align:left}
+.o.ok{border-color:#4ade80;background:#14532d}
+.o.no{border-color:#f87171;background:#5a1e1e}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;margin:10px 0}
+.ans{background:#ffffff10;border-radius:14px;padding:8px}
+.t{border:0;border-radius:11px;padding:9px 13px;font-size:17px;font-weight:700;background:#f3f1ff;color:#120f24}
+.ans .t{background:#a78bfa}
+input[type=text],textarea{width:100%;border:2px solid #ffffff33;border-radius:14px;background:#1d1936;color:#fff;font-size:19px;padding:12px;font-family:inherit}
+textarea{min-height:150px;font-size:16px;line-height:1.5}
+.keys{display:flex;gap:8px;margin:8px 0}
+.keys button{flex:1;border:0;border-radius:10px;background:#ffffff1c;color:#fff;font-size:19px;padding:9px}
+.fb{border-radius:16px;padding:14px;margin-top:14px;font-size:16px}
+.fb.ok{background:#14532d}.fb.no{background:#5a1e1e}
+.fb b{font-size:18px}
+.gram{background:#1d1936;border-radius:18px;padding:16px;margin:12px 0;line-height:1.55}
+.gram table{border-collapse:collapse;margin:8px 0}
+.gram td{padding:3px 12px 3px 0}
+.ex{display:flex;gap:10px;align-items:center;background:#ffffff10;border-radius:12px;padding:9px 11px;margin:7px 0}
+.ex div{flex:1}
+.ex small{display:block;opacity:.7}
+.txt{background:#f3f1ff;color:#1a1730;border-radius:16px;padding:16px;line-height:1.65;font-size:16px;margin:10px 0}
+.gl{font-size:13px;opacity:.75}
+.fin{text-align:center;font-size:54px;margin:8px 0}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#ff7ac6;margin-bottom:4px}
+a{color:#a78bfa}
+</style>
+</head>
+<body>
+<div id="app"><div style="padding:30px;font-size:18px;line-height:1.5"><b>Deutsch Remix wird geladen …</b><br><br>Bleibt dieser Text stehen, blockiert der Browser das Programm (JavaScript ist für diese Datei gesperrt).</div></div>
+<script>window.onerror=function(m,s,l){document.getElementById("app").innerHTML='<div style="padding:30px;font-size:18px">Fehler: '+m+' (Zeile '+l+')</div>'}</script>
+<script src="status.js"></script>
+<script>
+(function(){
+"use strict";
+// ---------- Course content ----------
+// w: [German, English]   g: grammar tip   gap: [sentence, answer, [3 wrong], English]
+// s: [sentence, English, [alternative word orders]]   say: family sentence   draw: sketch prompt
+const W=[
+{n:"Backstage",e:"🎤",c:"#ff7ac6",lv:"A2",d:"Music, fandom and concerts",m:[
+ {t:"Fandom",e:"🎧",
+  w:[["das Lied","song"],["die Sängerin","singer (female)"],["das Mitglied","member"],["die Stimme","voice"],["die Bühne","stage"],["der Auftritt","performance"],["berühmt","famous"],["veröffentlichen","to release"]],
+  g:{h:"Perfekt with haben",x:"To talk about the past in everyday German, use the <b>Perfekt</b>: a form of <b>haben</b> in position 2 and the <b>past participle at the end</b>.<br>Regular verbs: ge…t (hören → <b>gehört</b>). Many irregular verbs: ge…en (sehen → <b>gesehen</b>).<br>Verbs starting with ver-, be-, er- get <b>no ge-</b>: veröffentlichen → <b>veröffentlicht</b>.",ex:[["Ich habe das Lied gehört.","I listened to the song."],["Die Band hat ein Album veröffentlicht.","The band released an album."]]},
+  gap:[["Ich ___ das neue Lied gehört.","habe",["bin","hat","haben"],"I listened to the new song."],["Die Band hat ein Album ___.","veröffentlicht",["geveröffentlicht","veröffentlichen","veröffentlichte"],"The band released an album."],["Hast du den Auftritt ___?","gesehen",["sehen","geseht","sieht"],"Did you see the performance?"],["Wir haben gestern drei Stunden Musik ___.","gehört",["hören","gehören","hört"],"We listened to music for three hours yesterday."],["Meine Schwester ___ ein Poster gekauft.","hat",["habe","ist","haben"],"My sister bought a poster."]],
+  s:[["Ich habe das Video gesehen.","I watched the video."],["Die Sängerin hat eine tolle Stimme.","The singer has a great voice."],["Hast du das neue Lied gehört?","Have you heard the new song?"]],
+  say:["Ich habe heute ein neues Lied gehört.","I heard a new song today."],
+  draw:["Zeichne eine Bühne mit fünf Mikrofonen.","Draw a stage with five microphones."]},
+ {t:"Das Konzert",e:"🎟️",
+  w:[["die Eintrittskarte","ticket"],["das Publikum","audience"],["die Halle","hall, arena"],["die Schlange","queue (also: snake)"],["aufgeregt","excited, nervous"],["laut","loud"],["tanzen","to dance"],["ankommen","to arrive"]],
+  g:{h:"Perfekt with sein",x:"Verbs of <b>movement from A to B</b> or a <b>change of state</b> use <b>sein</b> instead of haben:<br>gehen → ist <b>gegangen</b>, fahren → ist <b>gefahren</b>, kommen → ist <b>gekommen</b>, ankommen → ist <b>angekommen</b>. Also bleiben → ist <b>geblieben</b>.<br>Careful: tanzen and singen use <b>haben</b>.",ex:[["Wir sind zum Konzert gefahren.","We went (drove) to the concert."],["Ich bin um sechs Uhr angekommen.","I arrived at six o'clock."]]},
+  gap:[["Wir ___ zum Konzert gefahren.","sind",["haben","seid","ist"],"We went to the concert."],["Ich ___ um sechs Uhr angekommen.","bin",["habe","ist","sind"],"I arrived at six o'clock."],["Das Publikum ___ laut gesungen.","hat",["ist","haben","sind"],"The audience sang loudly."],["Nach dem Konzert sind wir nach Hause ___.","gegangen",["gegeht","gehen","ging"],"After the concert we went home."],["Bist du lange ___?","geblieben",["gebleibt","bleiben","bliebst"],"Did you stay long?"]],
+  s:[["Wir sind zum Konzert gefahren.","We went to the concert."],["Ich war total aufgeregt.","I was totally excited."],["Das Publikum hat laut gesungen.","The audience sang loudly."]],
+  say:["Wohin bist du heute gegangen?","Where did you go today?"],
+  draw:["Zeichne ein Konzert von oben: die Bühne, das Publikum und viele Lichter.","Draw a concert from above: the stage, the audience and lots of lights."]},
+ {t:"Meine Meinung",e:"💬",
+  w:[["die Meinung","opinion"],["der Text","lyrics, text"],["der Ohrwurm","catchy tune (literally: ear worm)"],["die Choreografie","choreography"],["langweilig","boring"],["großartig","great, awesome"],["traurig","sad"],["fröhlich","cheerful"]],
+  g:{h:"Giving reasons with weil",x:"<b>weil</b> = because. In a weil-clause the <b>verb goes to the very end</b>, and there is a comma before weil.<br>To give an opinion: <b>Ich finde</b> + thing + adjective.",ex:[["Ich mag das Lied, weil die Melodie schön ist.","I like the song because the melody is beautiful."],["Ich finde die Choreografie großartig.","I think the choreography is great."]]},
+  gap:[["Ich mag die Band, weil sie gut ___.","tanzt",["tanzen","getanzt","tanze"],"I like the band because they dance well."],["Ich höre das Lied oft, ___ es ein Ohrwurm ist.","weil",["denn","aber","und"],"I listen to the song a lot because it's catchy."],["Sie ist traurig, weil das Konzert vorbei ___.","ist",["hat","sein","sind"],"She is sad because the concert is over."],["Ich finde die Choreografie ___.","großartig",["großartige","großartigen","großartiger"],"I think the choreography is great."],["Wir kommen später, weil wir noch Karten kaufen ___.","müssen",["muss","musst","gemusst"],"We'll come later because we still have to buy tickets."]],
+  s:[["Ich mag das Lied, weil es fröhlich ist.","I like the song because it is cheerful."],["Ich finde den Text sehr schön.","I think the lyrics are very beautiful."],["Was ist deine Meinung?","What is your opinion?"]],
+  say:["Ich finde das Essen großartig, weil du es gekocht hast.","I think the food is great because you cooked it."],
+  draw:["Zeichne einen Ohrwurm: einen Wurm mit Kopfhörern.","Draw an 'ear worm': a worm with headphones."]},
+ {t:"Trainee-Alltag",e:"⏰",
+  w:[["der Alltag","everyday life"],["die Probe","rehearsal"],["üben","to practise"],["streng","strict"],["anstrengend","exhausting"],["der Traum","dream"],["der Erfolg","success"],["aufstehen","to get up"]],
+  g:{h:"Modal verbs",x:"müssen (must), können (can), wollen (want to), dürfen (be allowed to): the <b>modal verb is in position 2</b>, the <b>other verb goes to the end</b> as an infinitive.<table><tr><td>ich</td><td>muss</td><td>kann</td><td>will</td><td>darf</td></tr><tr><td>du</td><td>musst</td><td>kannst</td><td>willst</td><td>darfst</td></tr><tr><td>er/sie</td><td>muss</td><td>kann</td><td>will</td><td>darf</td></tr><tr><td>wir/sie</td><td>müssen</td><td>können</td><td>wollen</td><td>dürfen</td></tr></table>",ex:[["Ich muss morgen früh aufstehen.","I have to get up early tomorrow."],["Sie will Sängerin werden.","She wants to become a singer."]]},
+  gap:[["Die Trainees ___ jeden Tag üben.","müssen",["muss","musst","müsst"],"The trainees have to practise every day."],["Ich ___ sehr gut tanzen.","kann",["kannst","können","könnt"],"I can dance very well."],["Hier ___ man nicht fotografieren.","darf",["dürfen","darfst","dürft"],"You are not allowed to take photos here."],["Sie will Sängerin ___.","werden",["wird","geworden","wurde"],"She wants to become a singer."],["Du ___ früh aufstehen.","musst",["muss","müssen","müsst"],"You have to get up early."]],
+  s:[["Ich muss morgen früh aufstehen.","I have to get up early tomorrow."],["Sie will jeden Tag tanzen üben.","She wants to practise dancing every day."],["Darf ich das Lied hören?","May I listen to the song?"]],
+  say:["Kann ich dir helfen?","Can I help you?"],
+  draw:["Zeichne deinen größten Traum.","Draw your biggest dream."]},
+ {t:"Fan-Post",e:"💌",
+  w:[["die Nachricht","message"],["die Tournee","tour"],["hoffen","to hope"],["glauben","to believe, to think"],["endlich","finally"],["bald","soon"],["stolz","proud"],["das Ausland","abroad, foreign countries"]],
+  g:{h:"dass-clauses",x:"<b>dass</b> = that. After Ich hoffe / Ich glaube / Ich weiß / Es ist schön, the dass-clause puts the <b>verb at the end</b>. Comma before dass.<br>Don't mix it up with <b>das</b> (the / that one): <b>dass</b> with ss always starts a clause.",ex:[["Ich hoffe, dass ihr bald nach Deutschland kommt.","I hope that you come to Germany soon."],["Ich glaube, dass das Album großartig ist.","I think that the album is great."]]},
+  gap:[["Ich hoffe, dass die Band bald nach Europa ___.","kommt",["kommen","gekommen","komme"],"I hope the band comes to Europe soon."],["Ich glaube, ___ das neue Album großartig ist.","dass",["das","was","denn"],"I think that the new album is great."],["Weißt du, dass sie auf Tournee ___?","gehen",["geht","gegangen","gehst"],"Do you know that they are going on tour?"],["Meine Eltern sind stolz, dass ich Deutsch ___.","lerne",["lernen","lernt","gelernt"],"My parents are proud that I am learning German."],["Es ist schön, dass du endlich da ___.","bist",["ist","sein","hast"],"It's nice that you are finally here."]],
+  s:[["Ich hoffe, dass du bald kommst.","I hope that you come soon."],["Ich glaube, dass das stimmt.","I think that's right."],["Wir sind sehr stolz auf dich.","We are very proud of you."]],
+  say:["Ich hoffe, dass du einen schönen Tag hattest.","I hope you had a nice day."],
+  draw:["Zeichne ein Albumcover für deine eigene Band.","Draw an album cover for your own band."],
+  read:{h:"Ein Konzert in Berlin",x:"Hallo Mia! Gestern bin ich endlich auf meinem ersten K-Pop-Konzert gewesen. Meine Cousine und ich sind schon um drei Uhr angekommen, aber die Schlange vor der Halle war sehr lang. Wir haben zwei Stunden gewartet. Das Konzert hat um acht Uhr angefangen. Die Band hat alle meine Lieblingslieder gesungen, und das Publikum hat laut mitgesungen. Ich habe viele Videos gemacht, aber mein Handy-Akku war schnell leer. Nach dem Konzert habe ich noch ein T-Shirt gekauft. Es war teuer, aber ich bin sehr glücklich. Ich hoffe, dass die Band bald wieder nach Deutschland kommt. Liebe Grüße, Lena",gl:"warten = to wait · anfangen = to start · der Akku = battery · leer = empty · teuer = expensive",
+   q:[["Wann sind Lena und ihre Cousine angekommen?","Um drei Uhr",["Um acht Uhr","Um zwei Uhr"]],["Warum hat Lena nicht mehr Videos gemacht?","Der Akku war leer.",["Das war verboten.","Das Konzert war langweilig."]],["Was hat Lena nach dem Konzert gekauft?","Ein T-Shirt",["Ein Poster","Eine Eintrittskarte"]]]},
+  write:{x:"Schreib einer Freundin eine Nachricht (30–40 Wörter): Welches Lied hast du diese Woche oft gehört? Warum magst du es? Was hoffst du?",en:"Write a message to a friend (30–40 words): Which song did you listen to a lot this week? Why do you like it? What do you hope?",m:"Hallo Emma! Diese Woche habe ich oft ein neues Lied von meiner Lieblingsband gehört. Ich mag es, weil die Melodie fröhlich ist und der Text schön ist. Ich hoffe, dass die Band bald ein Konzert in unserer Stadt gibt. Liebe Grüße",ck:["Perfekt: habe … gehört","a reason with weil (verb at the end)","Ich hoffe, dass … (verb at the end)"]}}
+]},
+{n:"Online",e:"📱",c:"#5eead4",lv:"A2",d:"Phone, videos, trends and messages",m:[
+ {t:"Mein Handy",e:"🔋",
+  w:[["der Bildschirm","screen"],["der Akku","battery (rechargeable)"],["das Ladekabel","charging cable"],["die Kopfhörer","headphones (plural)"],["das Konto","account"],["das Passwort","password"],["herunterladen","to download"],["löschen","to delete"]],
+  g:{h:"Akkusativ",x:"The direct object is in the <b>Akkusativ</b>. Only <b>masculine</b> words change:<br>der → <b>den</b> · ein → <b>einen</b> · mein → <b>meinen</b> · kein → <b>keinen</b><br>die, das and plural stay the same.",ex:[["Ich lade den Akku.","I am charging the battery."],["Ich suche mein Ladekabel.","I am looking for my charging cable."]]},
+  gap:[["Ich suche ___ Ladekabel.","mein",["meinen","meine","meinem"],"I am looking for my charging cable."],["Hast du ___ Akku geladen?","den",["der","dem","das"],"Did you charge the battery?"],["Ich brauche ___ neuen Bildschirm.","einen",["ein","eine","einem"],"I need a new screen."],["Er hat ___ Passwort vergessen.","sein",["seinen","seine","seinem"],"He forgot his password."],["Ich habe ___ Akku mehr.","keinen",["kein","keine","keinem"],"I have no battery left."]],
+  s:[["Ich habe den Akku geladen.","I charged the battery."],["Hast du mein Ladekabel gesehen?","Have you seen my charging cable?"],["Ich lade die App herunter.","I am downloading the app."]],
+  say:["Hast du mein Handy gesehen?","Have you seen my phone?"],
+  draw:["Zeichne dein Handy mit deinen Lieblings-Apps.","Draw your phone with your favourite apps."]},
+ {t:"Ein Video drehen",e:"🎬",
+  w:[["drehen","to film, to shoot (also: to turn)"],["schneiden","to cut, to edit"],["der Hintergrund","background"],["das Licht","light"],["die Aufnahme","recording"],["hochladen","to upload"],["teilen","to share"],["der Ton","sound"]],
+  g:{h:"Dativ after mit, bei, von, zu, nach",x:"After <b>mit, bei, von, zu, aus, nach, seit</b> you always need the <b>Dativ</b>:<br>der/das → <b>dem</b> · die → <b>der</b> · plural → <b>den</b> (+n)<br>ein → einem / einer · mein → meinem / meiner",ex:[["Ich drehe das Video mit dem Handy.","I am filming the video with my phone."],["Sie tanzt mit ihrer Schwester.","She dances with her sister."]]},
+  gap:[["Ich drehe das Video mit ___ Handy.","dem",["das","den","der"],"I film the video with the phone."],["Sie tanzt mit ___ Schwester.","ihrer",["ihre","ihren","ihrem"],"She dances with her sister."],["Wir drehen bei ___ Freund.","einem",["ein","einen","einer"],"We are filming at a friend's place."],["Das Lied ist von ___ Lieblingsband.","meiner",["meine","meinen","meinem"],"The song is by my favourite band."],["Nach ___ Schule schneide ich das Video.","der",["die","dem","den"],"After school I edit the video."]],
+  s:[["Ich drehe ein Video mit meiner Freundin.","I am making a video with my friend.",["Ich drehe mit meiner Freundin ein Video."]],["Nach der Schule lade ich es hoch.","After school I upload it."],["Der Ton ist zu leise.","The sound is too quiet."]],
+  say:["Kommst du mit mir zum Supermarkt?","Are you coming to the supermarket with me?"],
+  draw:["Zeichne ein Storyboard mit drei Bildern für ein kurzes Video.","Draw a storyboard with three pictures for a short video."]},
+ {t:"Likes und Kommentare",e:"❤️",
+  w:[["der Kommentar","comment"],["der Aufruf","view (of a video)"],["beliebt","popular"],["lustig","funny"],["peinlich","embarrassing"],["der Witz","joke"],["folgen","to follow"],["bekannt","well-known"]],
+  g:{h:"Comparing",x:"Comparative: adjective + <b>-er</b> + <b>als</b> (never 'mehr lustig').<br>Superlative: <b>am …-sten</b>, or der/die/das <b>…-ste</b> before a noun.<br>Irregular: gut – <b>besser</b> – am <b>besten</b> · viel – <b>mehr</b> – am <b>meisten</b> · gern – <b>lieber</b> – am <b>liebsten</b>.<br>Note: folgen takes the Dativ: Ich folge <b>ihr</b>.",ex:[["Dieses Video ist lustiger als das andere.","This video is funnier than the other one."],["Am liebsten schaue ich Kochvideos.","I like watching cooking videos best."]]},
+  gap:[["Dieses Video ist lustiger ___ das andere.","als",["wie","dann","so"],"This video is funnier than the other one."],["Sie hat ___ Follower als ich.","mehr",["mehrere","vieler","am meisten"],"She has more followers than me."],["Das ist das ___ Video der Woche.","beliebteste",["beliebter","am beliebtesten","beliebt"],"That is the most popular video of the week."],["Ich finde Katzenvideos ___ als Tanzvideos.","besser",["guter","am besten","mehr gut"],"I think cat videos are better than dance videos."],["Am ___ schaue ich Kochvideos.","liebsten",["lieber","gernsten","liebste"],"I like watching cooking videos best."]],
+  s:[["Dein Video ist lustiger als meins.","Your video is funnier than mine."],["Das ist der beste Witz.","That is the best joke."],["Ich folge ihr schon lange.","I have been following her for a long time."]],
+  say:["Was isst du am liebsten?","What do you like eating best?"],
+  draw:["Zeichne das lustigste Tier, das du dir vorstellen kannst.","Draw the funniest animal you can imagine."]},
+ {t:"Trends",e:"🔥",
+  w:[["die Herausforderung","challenge"],["mitmachen","to join in"],["ausprobieren","to try out"],["verschwenden","to waste"],["süchtig","addicted"],["die Pause","break"],["gefährlich","dangerous"],["die Werbung","advertising"]],
+  g:{h:"wenn (if / whenever)",x:"In a <b>wenn</b>-clause the <b>verb goes to the end</b>. If the wenn-clause comes first, the main clause <b>starts with its verb</b>: verb, comma, verb.<br>Separable verbs split in the main clause: Ich mache <b>mit</b>. Ich probiere es <b>aus</b>.",ex:[["Wenn ich Zeit habe, schaue ich Videos.","When I have time, I watch videos."],["Ich mache eine Pause, wenn ich müde bin.","I take a break when I am tired."]]},
+  gap:[["Wenn ich Zeit ___, schaue ich Videos.","habe",["haben","hat","bin"],"When I have time, I watch videos."],["Wenn ein Trend gefährlich ist, ___ ich nicht mit.","mache",["machen","macht","gemacht"],"If a trend is dangerous, I don't join in."],["Ich mache eine Pause, ___ ich müde bin.","wenn",["dass","denn","aber"],"I take a break when I am tired."],["Wenn du willst, ___ wir das zusammen ausprobieren.","können",["kann","könnt","kannst"],"If you want, we can try that out together."],["Wenn das Video fertig ist, ___ ich es hoch.","lade",["laden","lädt","geladen"],"When the video is finished, I upload it."]],
+  s:[["Wenn ich Zeit habe, schaue ich Videos.","When I have time, I watch videos."],["Ich mache bei dem Trend nicht mit.","I am not joining in with the trend."],["Wir probieren das zusammen aus.","We are trying that out together."]],
+  say:["Wenn du Zeit hast, können wir zusammen kochen.","If you have time, we can cook together."],
+  draw:["Zeichne eine verrückte Herausforderung, die es noch nicht gibt.","Draw a crazy challenge that doesn't exist yet."]},
+ {t:"Nachrichten schreiben",e:"✉️",
+  w:[["treffen","to meet"],["die Verabredung","arrangement to meet, date"],["absagen","to cancel"],["pünktlich","on time"],["die Verspätung","delay"],["Bescheid sagen","to let someone know"],["vielleicht","maybe"],["spätestens","at the latest"]],
+  g:{h:"Verb in position 2",x:"In a German statement the <b>verb is always the second element</b>. If you start with a time or place, the subject moves <b>behind the verb</b>:<br>Ich gehe morgen ins Kino. → <b>Morgen gehe ich</b> ins Kino.",ex:[["Heute habe ich leider keine Zeit.","Unfortunately I have no time today."],["Am Samstag treffe ich meine Freundin.","On Saturday I am meeting my friend."]]},
+  gap:[["Morgen ___ ins Kino.","gehen wir",["wir gehen","wir gegangen","sind wir"],"Tomorrow we are going to the cinema."],["Am Samstag ___ meine Freundin.","treffe ich",["ich treffe","treffen ich","ich getroffen"],"On Saturday I am meeting my friend."],["Leider muss ich die Verabredung ___.","absagen",["abgesagt","sage ab","absagt"],"Unfortunately I have to cancel our plans."],["Sag mir bitte ___, wenn du später kommst.","Bescheid",["Verspätung","pünktlich","vielleicht"],"Please let me know if you are coming later."],["Der Bus hat zehn Minuten ___.","Verspätung",["Verabredung","Bescheid","pünktlich"],"The bus is ten minutes late."]],
+  s:[["Heute habe ich leider keine Zeit.","Unfortunately I have no time today."],["Kannst du mir Bescheid sagen?","Can you let me know?"],["Ich komme spätestens um acht.","I'll come at eight at the latest."]],
+  say:["Ich komme heute pünktlich zum Essen.","I'll be on time for dinner today."],
+  draw:["Zeichne einen Comic mit drei Bildern: Jemand kommt zu spät.","Draw a comic with three panels: someone arrives late."],
+  read:{h:"Handyzeit",x:"Jonas ist 16 und liebt kurze Videos. Früher hat er jeden Tag vier Stunden am Handy verbracht. Er hat lustige Videos geschaut, bei Trends mitgemacht und selbst Tanzvideos hochgeladen. Seine Noten sind schlechter geworden, weil er abends zu lange online war. Jetzt hat er eine neue Regel: Wenn er Hausaufgaben macht, liegt das Handy in der Küche. Am Wochenende dreht er weiter Videos mit seinen Freunden. Sein beliebtestes Video hat schon 20.000 Aufrufe. Jonas sagt: „Videos machen Spaß, aber ich will meine Zeit nicht verschwenden.“",gl:"verbringen = to spend (time) · die Note = grade, mark · die Regel = rule · früher = in the past",
+   q:[["Wie lange war Jonas früher jeden Tag am Handy?","Vier Stunden",["Zwei Stunden","Den ganzen Tag"]],["Warum sind seine Noten schlechter geworden?","Er war abends zu lange online.",["Er hat keine Videos mehr gemacht.","Er war oft krank."]],["Wo liegt das Handy, wenn er Hausaufgaben macht?","In der Küche",["In seinem Zimmer","In der Schule"]]]},
+  write:{x:"Du kannst am Samstag nicht zu einer Verabredung kommen. Schreib eine Nachricht (30–40 Wörter): Entschuldige dich, erkläre warum, und schlag einen neuen Termin vor.",en:"You can't make it to a meet-up on Saturday. Write a message (30–40 words): apologise, explain why, and suggest a new time.",m:"Hallo Lea! Es tut mir leid, aber ich muss unsere Verabredung am Samstag absagen. Ich kann nicht kommen, weil meine Oma Geburtstag hat. Hast du vielleicht am Sonntag Zeit? Wir können uns um drei Uhr im Café treffen. Sag mir bitte Bescheid! Liebe Grüße",ck:["an apology: Es tut mir leid","a reason with weil","a new time, with the verb in position 2"]}}
+]},
+{n:"Chefküche",e:"🔪",c:"#fbbf24",lv:"A2 → B1",d:"Cooking with a very strict head chef",m:[
+ {t:"Zutaten",e:"🧅",
+  w:[["die Zutat","ingredient"],["das Mehl","flour"],["die Zwiebel","onion"],["der Knoblauch","garlic"],["das Gewürz","spice"],["das Öl","oil"],["die Sahne","cream"],["das Rezept","recipe"]],
+  g:{h:"Imperativ (commands)",x:"A head chef gives orders. For <b>du</b>: take the verb stem, no 'du': schneiden → <b>Schneide!</b> · rühren → <b>Rühr!</b><br>Verbs that change e → i keep the change: nehmen → <b>Nimm!</b> · geben → <b>Gib!</b> · lesen → <b>Lies!</b> · essen → <b>Iss!</b><br>For <b>ihr</b>: <b>Wascht!</b> · formal <b>Sie</b>: <b>Nehmen Sie!</b>",ex:[["Schneide die Zwiebel klein!","Chop the onion finely!"],["Gib mir bitte das Öl!","Give me the oil, please!"]]},
+  gap:[["___ die Zwiebel klein!","Schneide",["Schneidest","Schneiden","Geschnitten"],"Chop the onion finely!"],["___ mir bitte das Öl!","Gib",["Gibst","Geb","Geben"],"Give me the oil, please!"],["___ das Rezept zuerst!","Lies",["Lese","Liest","Lesen"],"Read the recipe first!"],["___ Sie bitte das Mehl!","Nehmen",["Nimm","Nehmt","Nimmst"],"Please take the flour! (formal)"],["Kinder, ___ eure Hände!","wascht",["wasch","waschen","wäscht"],"Kids, wash your hands!"]],
+  s:[["Gib mir das Mehl!","Give me the flour!"],["Wir brauchen noch eine Zwiebel.","We still need an onion."],["Schneide den Knoblauch ganz klein!","Chop the garlic very finely!"]],
+  say:["Gib mir bitte das Salz!","Pass me the salt, please!"],
+  draw:["Zeichne alle Zutaten für deine Lieblingspizza.","Draw all the ingredients for your favourite pizza."]},
+ {t:"Am Herd",e:"🍳",
+  w:[["braten","to fry, to roast"],["umrühren","to stir"],["anbrennen","to burn (food)"],["aufpassen","to watch out, to pay attention"],["der Topf","pot"],["die Pfanne","pan"],["der Herd","stove"],["probieren","to taste, to try"]],
+  g:{h:"Separable verbs",x:"Verbs like <b>um</b>rühren, <b>auf</b>passen, <b>an</b>brennen split: the prefix goes to the <b>end</b> of the sentence.<br>Perfekt: ge goes in the middle: um<b>ge</b>rührt, auf<b>ge</b>passt, an<b>ge</b>brannt.<br>After a modal verb they stay together: Du musst die Soße <b>umrühren</b>.",ex:[["Ich rühre die Suppe um.","I am stirring the soup."],["Pass auf, die Pfanne ist heiß!","Watch out, the pan is hot!"]]},
+  gap:[["Ich rühre die Suppe ___.","um",["auf","an","ab"],"I am stirring the soup."],["Pass ___, die Pfanne ist heiß!","auf",["an","um","zu"],"Watch out, the pan is hot!"],["Oh nein, das Fleisch ist ___!","angebrannt",["anbrennen","gebrannt an","angebrennt"],"Oh no, the meat is burnt!"],["Du musst die Soße ___.","umrühren",["rühren um","umgerührt","rührst um"],"You have to stir the sauce."],["Wann ___ du morgen auf?","stehst",["aufstehst","stehen","gestanden"],"When are you getting up tomorrow?"]],
+  s:[["Ich rühre die Suppe langsam um.","I am stirring the soup slowly."],["Die Pfanne steht auf dem Herd.","The pan is on the stove."],["Hast du die Soße schon probiert?","Have you tasted the sauce yet?"]],
+  say:["Pass auf, der Teller ist heiß!","Careful, the plate is hot!"],
+  draw:["Zeichne eine Küche, in der alles schiefgeht.","Draw a kitchen where everything goes wrong."]},
+ {t:"Im Restaurant",e:"🍽️",
+  w:[["die Speisekarte","menu"],["bestellen","to order"],["die Vorspeise","starter"],["das Hauptgericht","main course"],["die Nachspeise","dessert"],["die Rechnung","bill"],["das Trinkgeld","tip (money)"],["empfehlen","to recommend"]],
+  g:{h:"Polite requests",x:"To sound polite, German uses special forms:<br><b>Ich hätte gern …</b> (I would like …)<br><b>Könnte ich …?</b> / <b>Könnten Sie …?</b> (Could I / Could you …?)<br><b>Ich würde gern …</b> + infinitive at the end (I would like to …)",ex:[["Ich hätte gern die Speisekarte.","I would like the menu."],["Könnten Sie mir etwas empfehlen?","Could you recommend something to me?"]]},
+  gap:[["Ich ___ gern die Speisekarte.","hätte",["habe","hatte","hat"],"I would like the menu."],["___ Sie mir etwas empfehlen?","Könnten",["Kann","Könnte","Konnten"],"Could you recommend something to me?"],["Ich ___ gern bestellen.","würde",["wurde","wird","würdest"],"I would like to order."],["___ ich bitte die Rechnung haben?","Könnte",["Könnten","Kannst","Konnte"],"Could I have the bill, please?"],["Wir ___ gern zwei Nachspeisen.","hätten",["hätte","hättet","hatten"],"We would like two desserts."]],
+  s:[["Ich hätte gern die Speisekarte.","I would like the menu."],["Könnte ich die Rechnung haben?","Could I have the bill?"],["Was können Sie empfehlen?","What can you recommend?"]],
+  say:["Könntest du mir bitte das Wasser geben?","Could you pass me the water, please?"],
+  draw:["Zeichne eine Speisekarte für dein eigenes Restaurant.","Draw a menu for your own restaurant."]},
+ {t:"Die Kritik",e:"😤",
+  w:[["der Geschmack","taste"],["das Gericht","dish"],["roh","raw"],["versalzen","too salty"],["frisch","fresh"],["scharf","spicy (also: sharp)"],["lecker","delicious"],["furchtbar","terrible"]],
+  g:{h:"Adjective endings after ein / der",x:"Before a noun, adjectives need an ending.<br>After <b>ein/eine</b> the adjective shows the gender: ein frisch<b>er</b> Salat (der) · eine scharf<b>e</b> Soße (die) · ein lecker<b>es</b> Gericht (das)<br>After <b>der/die/das</b>: always <b>-e</b>: der roh<b>e</b> Fisch<br>Masculine Akkusativ: <b>-en</b>: einen frisch<b>en</b> Salat<br>After 'ist' there is no ending: Der Fisch ist roh.",ex:[["Das ist ein leckeres Gericht.","That is a delicious dish."],["Ich möchte einen frischen Salat.","I would like a fresh salad."]]},
+  gap:[["Das ist ein ___ Gericht.","leckeres",["leckerer","leckere","leckeren"],"That is a delicious dish."],["Ich möchte einen ___ Salat.","frischen",["frischer","frische","frisches"],"I would like a fresh salad."],["Das ist eine sehr ___ Soße.","scharfe",["scharfer","scharfes","scharfen"],"That is a very spicy sauce."],["Der ___ Fisch schmeckt furchtbar.","rohe",["roher","rohes","rohen"],"The raw fish tastes terrible."],["Das ist ein ___ Geschmack!","furchtbarer",["furchtbare","furchtbares","furchtbaren"],"That is a terrible taste!"]],
+  s:[["Die Suppe ist leider versalzen.","Unfortunately the soup is too salty."],["Das ist ein sehr leckeres Gericht.","That is a very delicious dish."],["Der Fisch ist noch roh.","The fish is still raw."]],
+  say:["Das Essen schmeckt sehr lecker!","The food tastes delicious!"],
+  draw:["Zeichne das furchtbarste Gericht der Welt.","Draw the most terrible dish in the world."]},
+ {t:"Am Tisch",e:"🍴",
+  w:[["der Teller","plate"],["die Gabel","fork"],["das Messer","knife"],["der Löffel","spoon"],["die Schüssel","bowl"],["stellen","to put (standing upright)"],["legen","to put (lying flat)"],["den Tisch decken","to set the table"]],
+  g:{h:"Wohin? or Wo?",x:"<b>in, an, auf, unter, über, neben, vor, hinter, zwischen</b> can take two cases:<br><b>Wohin?</b> (movement to a place) → <b>Akkusativ</b>: Ich stelle den Teller auf <b>den</b> Tisch.<br><b>Wo?</b> (position) → <b>Dativ</b>: Der Teller steht auf <b>dem</b> Tisch.<br>stellen/legen = you move it · stehen/liegen = it is there.",ex:[["Ich stelle die Schüssel auf den Tisch.","I am putting the bowl on the table."],["Die Schüssel steht auf dem Tisch.","The bowl is on the table."]]},
+  gap:[["Ich stelle die Schüssel auf ___ Tisch.","den",["dem","der","das"],"I am putting the bowl on the table."],["Die Schüssel steht auf ___ Tisch.","dem",["den","der","das"],"The bowl is on the table."],["Leg das Messer neben ___ Teller!","den",["dem","der","die"],"Put the knife next to the plate!"],["Die Gabel liegt neben ___ Teller.","dem",["den","der","die"],"The fork is next to the plate."],["Stell die Milch in ___ Kühlschrank!","den",["dem","der","das"],"Put the milk in the fridge!"]],
+  s:[["Kannst du den Tisch decken?","Can you set the table?"],["Der Löffel liegt neben dem Teller.","The spoon is next to the plate."],["Ich stelle die Schüssel auf den Tisch.","I am putting the bowl on the table."]],
+  say:["Ich decke heute den Tisch.","I'll set the table today."],
+  draw:["Zeichne einen gedeckten Tisch für ein Festessen.","Draw a table set for a feast."],
+  read:{h:"Pfannkuchen für die Familie",x:"Am Sonntag hat Sophie zum ersten Mal für ihre Familie gekocht. Sie wollte Pfannkuchen machen, weil das Rezept einfach ist. Zuerst hat sie Mehl, Eier und Milch in eine Schüssel gegeben und alles umgerührt. Dann hat sie Öl in die Pfanne gegeben. Der erste Pfannkuchen ist leider angebrannt, weil der Herd zu heiß war. Der zweite war perfekt. Ihr Bruder hat den Tisch gedeckt und Obst geschnitten. Am Ende hat die ganze Familie zusammen gegessen. Ihr Vater hat gesagt: „Das sind die besten Pfannkuchen, die ich je gegessen habe!“",gl:"der Pfannkuchen = pancake · zum ersten Mal = for the first time · einfach = easy · das Obst = fruit · je = ever",
+   q:[["Warum wollte Sophie Pfannkuchen machen?","Das Rezept ist einfach.",["Sie isst sie am liebsten.","Ihr Vater wollte das."]],["Was ist mit dem ersten Pfannkuchen passiert?","Er ist angebrannt.",["Er war versalzen.","Er war perfekt."]],["Was hat ihr Bruder gemacht?","Er hat den Tisch gedeckt.",["Er hat die Pfannkuchen gebraten.","Er hat nichts gemacht."]]]},
+  write:{x:"Schreib dein Lieblingsrezept in 4–5 einfachen Sätzen. Benutze den Imperativ (Nimm …, Schneide …, Rühre … um).",en:"Write your favourite recipe in 4–5 simple sentences. Use the imperative.",m:"Nimm zwei Eier, 200 Gramm Mehl und ein Glas Milch. Gib alles in eine Schüssel und rühre es gut um. Gib ein bisschen Öl in die Pfanne. Brate den Pfannkuchen zwei Minuten auf jeder Seite. Iss ihn mit frischem Obst!",ck:["every sentence starts with an imperative","a separable verb (rühre … um)","in + Akkusativ for 'into' (in die Pfanne)"]}}
+]},
+{n:"Atelier",e:"✏️",c:"#a78bfa",lv:"B1",d:"Drawing, art and describing pictures",m:[
+ {t:"Mein Material",e:"🖌️",
+  w:[["der Bleistift","pencil"],["der Radiergummi","eraser"],["der Pinsel","paintbrush"],["das Skizzenbuch","sketchbook"],["die Leinwand","canvas"],["der Vordergrund","foreground"],["oben","at the top"],["unten","at the bottom"]],
+  g:{h:"Describing a picture",x:"Describing a picture is part of the B1 speaking exam. Useful frames:<br><b>Auf dem Bild sieht man …</b> (+ Akkusativ)<br><b>Im Vordergrund / Im Hintergrund / In der Mitte</b><br><b>Links / Rechts / Oben / Unten</b><br>After these the verb comes straight away (position 2): Im Hintergrund <b>steht</b> ein Haus.",ex:[["Auf dem Bild sieht man einen Drachen.","In the picture you can see a dragon."],["Im Hintergrund steht ein altes Haus.","In the background there is an old house."]]},
+  gap:[["___ Vordergrund sitzt eine Katze.","Im",["In","Am","Auf"],"In the foreground a cat is sitting."],["In ___ Mitte ist ein Baum.","der",["dem","die","den"],"In the middle there is a tree."],["___ dem Bild sieht man eine Stadt.","Auf",["In","An","Im"],"In the picture you can see a city."],["Links ___ ein Mädchen mit einem Skizzenbuch.","steht",["stehen","stehst","gestanden"],"On the left a girl is standing with a sketchbook."],["Oben ___ man den Himmel.","sieht",["sehen","sehe","seht"],"At the top you can see the sky."]],
+  s:[["Auf dem Bild sieht man einen Drachen.","In the picture you can see a dragon."],["Im Hintergrund steht ein altes Haus.","In the background there is an old house."],["Ich brauche einen neuen Radiergummi.","I need a new eraser."]],
+  say:["Kannst du mir einen Bleistift geben?","Can you give me a pencil?"],
+  draw:["Zeichne ein Bild und beschreibe es mit drei Sätzen auf Deutsch.","Draw a picture and describe it in three German sentences."]},
+ {t:"Farben und Formen",e:"🔺",
+  w:[["der Kreis","circle"],["das Quadrat","square"],["das Dreieck","triangle"],["die Linie","line"],["der Schatten","shadow"],["hell","light, bright"],["dunkel","dark"],["bunt","colourful"]],
+  g:{h:"Adjective endings: the -en zone",x:"Good news: in the <b>Dativ</b> the ending is <b>always -en</b>: mit einem dunkl<b>en</b> Stift, mit der hell<b>en</b> Farbe.<br><b>Plural</b> with an article is also always <b>-en</b>: die hell<b>en</b> Farben.<br>Plural <b>without</b> an article: <b>-e</b>: viele bunt<b>e</b> Linien.<br>dunkel drops its e: dunkl-.",ex:[["Sie zeichnet mit einem dunklen Stift.","She draws with a dark pen."],["Die hellen Farben gefallen mir.","I like the bright colours."]]},
+  gap:[["Ich zeichne mit einem ___ Bleistift.","dunklen",["dunkler","dunkles","dunkle"],"I am drawing with a dark pencil."],["Sie malt mit einer ___ Farbe.","hellen",["helle","heller","helles"],"She is painting with a light colour."],["Das Bild hat viele ___ Linien.","bunte",["bunten","bunter","buntes"],"The picture has many colourful lines."],["Die ___ Farben gefallen mir.","hellen",["helle","heller","helles"],"I like the bright colours."],["Der Schatten ist auf der ___ Seite.","linken",["linke","linker","linkes"],"The shadow is on the left side."]],
+  s:[["Ich male einen großen Kreis.","I am painting a big circle."],["Der Schatten ist zu dunkel.","The shadow is too dark."],["Sie zeichnet mit einem dunklen Stift.","She draws with a dark pen."]],
+  say:["Welche Farbe magst du am liebsten?","Which colour do you like best?"],
+  draw:["Zeichne ein Tier nur aus Kreisen, Dreiecken und Quadraten.","Draw an animal using only circles, triangles and squares."]},
+ {t:"Besser werden",e:"📈",
+  w:[["die Übung","exercise, practice"],["der Fehler","mistake"],["verbessern","to improve"],["die Geduld","patience"],["das Vorbild","role model"],["aufgeben","to give up"],["versuchen","to try"],["der Fortschritt","progress"]],
+  g:{h:"um … zu and zu + infinitive",x:"<b>um … zu</b> + infinitive = in order to: Ich übe, <b>um</b> besser <b>zu</b> werden.<br>After verbs like versuchen, anfangen, vergessen, Lust haben: <b>zu</b> + infinitive at the end.<br>Separable verbs take zu in the middle: auf<b>zu</b>geben.",ex:[["Ich übe jeden Tag, um besser zu werden.","I practise every day in order to get better."],["Sie versucht, ein Gesicht zu zeichnen.","She is trying to draw a face."]]},
+  gap:[["Ich übe jeden Tag, ___ besser zu werden.","um",["für","weil","dass"],"I practise every day to get better."],["Sie versucht, ein Gesicht ___ zeichnen.","zu",["um","für","auf"],"She is trying to draw a face."],["Ich habe keine Lust ___.","aufzugeben",["zu aufgeben","aufgeben zu","aufgegeben"],"I don't feel like giving up."],["Er schaut Videos, um neue Techniken zu ___.","lernen",["lernt","gelernt","lerne"],"He watches videos to learn new techniques."],["Vergiss nicht, den Pinsel zu ___!","waschen",["wäschst","gewaschen","wasche"],"Don't forget to wash the brush!"]],
+  s:[["Ich übe, um besser zu werden.","I practise in order to get better."],["Aus Fehlern kann man lernen.","You can learn from mistakes."],["Ich versuche, jeden Tag zu zeichnen.","I try to draw every day."]],
+  say:["Ich versuche, mehr Deutsch zu sprechen.","I am trying to speak more German."],
+  draw:["Zeichne dasselbe Objekt dreimal: schnell, langsam und mit der anderen Hand.","Draw the same object three times: fast, slowly and with your other hand."]},
+ {t:"Was mich interessiert",e:"🖼️",
+  w:[["sich interessieren für","to be interested in"],["sich freuen auf","to look forward to"],["sich ärgern über","to be annoyed about"],["sich konzentrieren auf","to concentrate on"],["sich erinnern an","to remember"],["sich entspannen","to relax"],["die Ausstellung","exhibition"],["das Kunstwerk","work of art"]],
+  g:{h:"Reflexive verbs",x:"Some verbs need a <b>reflexive pronoun</b>: ich … <b>mich</b> · du … <b>dich</b> · er/sie … <b>sich</b> · wir … <b>uns</b> · ihr … <b>euch</b> · sie … <b>sich</b><br>Many come with a fixed preposition, so learn them as a set: sich interessieren <b>für</b>, sich freuen <b>auf</b>, sich ärgern <b>über</b>.",ex:[["Ich interessiere mich für Kunst.","I am interested in art."],["Freust du dich auf die Ausstellung?","Are you looking forward to the exhibition?"]]},
+  gap:[["Ich interessiere ___ für Mangas.","mich",["mir","sich","dich"],"I am interested in manga."],["Freust du ___ auf das Wochenende?","dich",["dir","sich","mich"],"Are you looking forward to the weekend?"],["Sie ärgert sich ___ den Fehler.","über",["auf","für","an"],"She is annoyed about the mistake."],["Wir freuen ___ auf die Ausstellung.","uns",["sich","euch","wir"],"We are looking forward to the exhibition."],["Beim Zeichnen kann er ___ gut entspannen.","sich",["ihn","ihm","mich"],"He can relax well while drawing."]],
+  s:[["Ich interessiere mich für Kunst.","I am interested in art."],["Ich freue mich auf die Ausstellung.","I am looking forward to the exhibition."],["Beim Zeichnen entspanne ich mich.","I relax while drawing."]],
+  say:["Ich freue mich auf das Wochenende.","I am looking forward to the weekend."],
+  draw:["Zeichne etwas, worauf du dich freust.","Draw something you are looking forward to."]},
+ {t:"Mein Bild",e:"🏆",
+  w:[["das Gemälde","painting"],["die Künstlerin","artist (female)"],["der Wettbewerb","competition"],["gewinnen","to win"],["der Preis","prize (also: price)"],["teilnehmen","to take part"],["der Entwurf","draft, design"],["fertig","finished, ready"]],
+  g:{h:"Relative clauses",x:"A relative clause describes a noun. It starts with <b>der / die / das</b> (matching the noun) and the <b>verb goes to the end</b>. Comma before it.<br>If the relative pronoun is the object and masculine: <b>den</b>.<br>das (one s) = which/that after a das-noun. dass (ss) = 'that' after hoffen, glauben …",ex:[["Das ist das Bild, das ich gezeichnet habe.","That is the picture that I drew."],["Wo ist der Stift, den ich gekauft habe?","Where is the pen that I bought?"]]},
+  gap:[["Das ist das Bild, ___ ich gezeichnet habe.","das",["dass","der","den"],"That is the picture that I drew."],["Das ist die Künstlerin, ___ den Preis gewonnen hat.","die",["der","das","den"],"That is the artist who won the prize."],["Wo ist der Stift, ___ ich gestern gekauft habe?","den",["der","das","dem"],"Where is the pen that I bought yesterday?"],["Der Entwurf, ___ auf dem Tisch liegt, ist fertig.","der",["den","das","die"],"The draft that is lying on the table is finished."],["Das sind die Bilder, ___ mir am besten gefallen.","die",["das","der","den"],"Those are the pictures I like best."]],
+  s:[["Das ist das Bild, das ich gezeichnet habe.","That is the picture that I drew."],["Ich nehme an einem Wettbewerb teil.","I am taking part in a competition."],["Sie hat den ersten Preis gewonnen.","She won first prize."]],
+  say:["Das ist das Bild, das ich für dich gezeichnet habe.","This is the picture that I drew for you."],
+  draw:["Zeichne ein Bild für jemanden aus deiner Familie.","Draw a picture for someone in your family."],
+  read:{h:"Der Zeichenwettbewerb",x:"Die Stadtbibliothek organisiert einen Zeichenwettbewerb für Jugendliche zwischen 12 und 18 Jahren. Das Thema ist „Meine Stadt in 100 Jahren“. Man kann mit Bleistift, Farbe oder am Tablet zeichnen. Jede Person darf nur ein Bild abgeben. Die Bilder müssen bis zum 30. April in der Bibliothek sein. Eine Jury aus drei Künstlerinnen wählt die besten Bilder aus. Der erste Preis ist ein Zeichenkurs im Wert von 200 Euro. Alle Bilder, die teilnehmen, hängen im Mai in einer Ausstellung in der Bibliothek. Der Eintritt ist frei.",gl:"die Bibliothek = library · Jugendliche = young people · abgeben = to hand in · auswählen = to select · im Wert von = worth · der Eintritt = admission",
+   q:[["Wer darf teilnehmen?","Jugendliche von 12 bis 18 Jahren",["Nur Erwachsene","Alle Kinder unter 12"]],["Wie viele Bilder darf man abgeben?","Eins",["Zwei","So viele man will"]],["Was ist der erste Preis?","Ein Zeichenkurs",["200 Euro in bar","Ein Tablet"]]]},
+  write:{x:"Beschreibe ein Bild, das du gezeichnet hast (40–50 Wörter): Was sieht man? Welche Farben hast du benutzt? Warum hast du es gezeichnet?",en:"Describe a picture you have drawn (40–50 words): What can you see? Which colours did you use? Why did you draw it?",m:"Auf meinem Bild sieht man ein Mädchen, das auf einem Dach sitzt. Im Hintergrund ist die Stadt bei Nacht. Ich habe dunkle Farben benutzt, aber die Fenster sind hell und bunt. Ich habe das Bild gezeichnet, weil ich die Stadt bei Nacht schön finde. Ich habe drei Tage gebraucht, um es fertig zu machen.",ck:["Auf dem Bild sieht man … / Im Hintergrund …","a relative clause (…, das …)","a reason with weil or um … zu"]}}
+]},
+{n:"Halbgötter",e:"⚡",c:"#60a5fa",lv:"B1",d:"Greek myths, heroes and monsters",m:[
+ {t:"Götter und Helden",e:"🏛️",
+  w:[["der Gott","god"],["die Göttin","goddess"],["der Held","hero"],["die Kraft","power, strength"],["mächtig","powerful"],["unsterblich","immortal"],["der Blitz","lightning"],["das Schwert","sword"]],
+  g:{h:"Präteritum: war, hatte, konnte",x:"Stories and books are told in the <b>Präteritum</b>. Start with the most common forms:<table><tr><td>ich/er/sie</td><td>war</td><td>hatte</td><td>konnte</td><td>musste</td></tr><tr><td>du</td><td>warst</td><td>hattest</td><td>konntest</td><td>musstest</td></tr><tr><td>wir/sie</td><td>waren</td><td>hatten</td><td>konnten</td><td>mussten</td></tr></table>Even in spoken German people say <b>war</b> and <b>hatte</b> instead of the Perfekt.",ex:[["Zeus war der mächtigste Gott.","Zeus was the most powerful god."],["Der Held hatte ein magisches Schwert.","The hero had a magic sword."]]},
+  gap:[["Zeus ___ der mächtigste Gott.","war",["waren","warst","wart"],"Zeus was the most powerful god."],["Die Götter ___ unsterblich.","waren",["war","wart","warst"],"The gods were immortal."],["Der Held ___ ein magisches Schwert.","hatte",["hatten","hattest","hattet"],"The hero had a magic sword."],["Poseidon ___ das Meer kontrollieren.","konnte",["konnten","konntest","gekonnt"],"Poseidon could control the sea."],["Die Helden ___ gegen Monster kämpfen.","mussten",["musste","musstet","gemusst"],"The heroes had to fight against monsters."]],
+  s:[["Zeus war der Gott des Himmels.","Zeus was the god of the sky."],["Der Held hatte ein magisches Schwert.","The hero had a magic sword."],["Die Götter waren sehr mächtig.","The gods were very powerful."]],
+  say:["Wie war dein Tag?","How was your day?"],
+  draw:["Zeichne deine eigene Göttin oder deinen eigenen Gott. Welche Kraft hat sie oder er?","Draw your own goddess or god. What power does she or he have?"]},
+ {t:"Monster und Abenteuer",e:"🐉",
+  w:[["das Abenteuer","adventure"],["das Ungeheuer","monster"],["kämpfen","to fight"],["besiegen","to defeat"],["fliehen","to flee"],["die Gefahr","danger"],["mutig","brave"],["die Höhle","cave"]],
+  g:{h:"Präteritum of other verbs",x:"Regular verbs add <b>-te</b>: kämpfen → <b>kämpfte</b>, besiegen → <b>besiegte</b>.<br>Irregular verbs change their vowel and have <b>no ending</b> for ich/er/sie: gehen → <b>ging</b> · kommen → <b>kam</b> · sehen → <b>sah</b> · finden → <b>fand</b> · fliehen → <b>floh</b><br>Plural adds -en: sie <b>gingen</b>, sie <b>flohen</b>.",ex:[["Der Held ging in eine dunkle Höhle.","The hero went into a dark cave."],["Die Heldin besiegte das Ungeheuer.","The heroine defeated the monster."]]},
+  gap:[["Vor langer Zeit ___ ein Held gegen ein Ungeheuer.","kämpfte",["kämpfen","gekämpft","kämpftet"],"A long time ago a hero fought against a monster."],["Er ___ in eine dunkle Höhle.","ging",["gehte","gegangen","gingen"],"He went into a dark cave."],["Dort ___ er ein Ungeheuer.","sah",["sehte","gesehen","sahen"],"There he saw a monster."],["Die Heldin ___ das Ungeheuer mit einem Trick.","besiegte",["besiegten","gebesiegt","besiegen"],"The heroine defeated the monster with a trick."],["Die anderen ___ aus der Höhle.","flohen",["floh","fliehten","geflohen"],"The others fled from the cave."]],
+  s:[["Der Held ging in die Höhle.","The hero went into the cave."],["Sie war mutig und kämpfte.","She was brave and fought."],["Am Ende besiegte sie das Ungeheuer.","In the end she defeated the monster."]],
+  say:["Früher hatte ich Angst vor Monstern.","I used to be afraid of monsters."],
+  draw:["Zeichne ein Ungeheuer mit drei Köpfen.","Draw a monster with three heads."]},
+ {t:"Die Aufgabe",e:"🗺️",
+  w:[["die Aufgabe","task, quest"],["die Prophezeiung","prophecy"],["das Schicksal","fate"],["der Feind","enemy"],["vertrauen","to trust"],["retten","to save, to rescue"],["die Reise","journey"],["das Geheimnis","secret"]],
+  g:{h:"obwohl and trotzdem",x:"<b>obwohl</b> = although. It sends the <b>verb to the end</b>: Obwohl er Angst <b>hatte</b>, ging er weiter.<br><b>trotzdem</b> = nevertheless. It starts a new main clause and the <b>verb follows directly</b>: Er hatte Angst. Trotzdem <b>ging</b> er weiter.<br>vertrauen takes the Dativ: Ich vertraue <b>dir</b>.",ex:[["Obwohl die Reise gefährlich war, gingen sie los.","Although the journey was dangerous, they set off."],["Sie hatte Angst. Trotzdem rettete sie ihren Freund.","She was afraid. Nevertheless she saved her friend."]]},
+  gap:[["___ die Reise gefährlich war, gingen sie los.","Obwohl",["Trotzdem","Aber","Denn"],"Although the journey was dangerous, they set off."],["Sie hatte Angst. ___ rettete sie ihren Freund.","Trotzdem",["Obwohl","Weil","Dass"],"She was afraid. Nevertheless she saved her friend."],["Obwohl er der Feind ___, half sie ihm.","war",["waren","warst","gewesen"],"Although he was the enemy, she helped him."],["Trotzdem ___ die Heldin ihm nicht.","vertraute",["vertrauten","vertrauen","vertrautest"],"Nevertheless the heroine did not trust him."],["Obwohl ich müde bin, ___ ich Deutsch.","lerne",["lernen","lernt","gelernt"],"Although I am tired, I am studying German."]],
+  s:[["Obwohl sie Angst hatte, ging sie weiter.","Although she was afraid, she went on."],["Trotzdem vertraue ich dir.","Nevertheless I trust you."],["Niemand kannte das Geheimnis.","Nobody knew the secret."]],
+  say:["Obwohl ich müde bin, helfe ich dir.","Although I am tired, I'll help you."],
+  draw:["Zeichne eine Karte für eine gefährliche Reise.","Draw a map for a dangerous journey."]},
+ {t:"Was wäre, wenn …?",e:"✨",
+  w:[["die Fähigkeit","ability"],["unsichtbar","invisible"],["fliegen","to fly"],["verwandeln","to transform"],["der Wunsch","wish"],["atmen","to breathe"],["die Wahl","choice"],["zaubern","to do magic"]],
+  g:{h:"Konjunktiv II: imagining",x:"For things that are not real, use the <b>Konjunktiv II</b>:<br>sein → <b>wäre</b> · haben → <b>hätte</b> · können → <b>könnte</b><br>All other verbs: <b>würde</b> + infinitive at the end.<br>Pattern: <b>Wenn</b> ich … <b>wäre</b>, <b>würde</b> ich …",ex:[["Wenn ich eine Halbgöttin wäre, würde ich fliegen.","If I were a demigod, I would fly."],["Wenn ich unsichtbar wäre, könnte ich alles hören.","If I were invisible, I could hear everything."]]},
+  gap:[["Wenn ich eine Göttin ___, könnte ich fliegen.","wäre",["war","würde","bin"],"If I were a goddess, I could fly."],["Wenn ich mehr Zeit ___, würde ich jeden Tag zeichnen.","hätte",["hatte","habe","würde"],"If I had more time, I would draw every day."],["Wenn ich unsichtbar wäre, ___ ich Geheimnisse hören.","könnte",["konnte","kann","könnten"],"If I were invisible, I could hear secrets."],["Was ___ du mit dieser Fähigkeit machen?","würdest",["würde","wurdest","würden"],"What would you do with this ability?"],["Ich ___ gern unter Wasser atmen können.","würde",["wurde","würdest","würden"],"I would like to be able to breathe under water."]],
+  s:[["Wenn ich fliegen könnte, wäre ich glücklich.","If I could fly, I would be happy."],["Ich hätte gern drei Wünsche.","I would like to have three wishes."],["Was würdest du machen?","What would you do?"]],
+  say:["Was würdest du machen, wenn du unsichtbar wärst?","What would you do if you were invisible?"],
+  draw:["Zeichne dich selbst mit einer magischen Fähigkeit.","Draw yourself with a magical ability."]},
+ {t:"Die Legende",e:"📜",
+  w:[["die Legende","legend"],["erzählen","to tell (a story)"],["der Tempel","temple"],["zerstören","to destroy"],["bauen","to build"],["der Krieg","war"],["der Frieden","peace"],["das Volk","people, nation"]],
+  g:{h:"Passiv",x:"When the action matters more than who did it: <b>werden</b> + past participle at the end.<br>Present: Die Legende <b>wird</b> erzählt. (is told)<br>Past: Der Tempel <b>wurde</b> gebaut. (was built) · plural <b>wurden</b><br>The doer comes with <b>von</b> + Dativ: von einer Heldin.<br>Careful: w<b>u</b>rde = was · w<b>ü</b>rde = would.",ex:[["Der Tempel wurde vor 2000 Jahren gebaut.","The temple was built 2000 years ago."],["Die Legende wird noch heute erzählt.","The legend is still told today."]]},
+  gap:[["Der Tempel ___ vor 2000 Jahren gebaut.","wurde",["würde","wird","wurden"],"The temple was built 2000 years ago."],["Die Stadt wurde im Krieg ___.","zerstört",["zerstören","gezerstört","zerstörte"],"The city was destroyed in the war."],["Diese Legende ___ noch heute erzählt.","wird",["werden","worden","würde"],"This legend is still told today."],["Das Ungeheuer wurde ___ einer Heldin besiegt.","von",["bei","mit","für"],"The monster was defeated by a heroine."],["Die Tempel ___ aus Stein gebaut.","wurden",["wurde","würde","wird"],"The temples were built of stone."]],
+  s:[["Der Tempel wurde im Krieg zerstört.","The temple was destroyed in the war."],["Die Legende wird noch heute erzählt.","The legend is still told today.",["Die Legende wird heute noch erzählt."]],["Am Ende gab es wieder Frieden.","In the end there was peace again."]],
+  say:["Das Abendessen wird heute von mir gekocht!","Dinner will be cooked by me today!"],
+  draw:["Zeichne eine Szene aus deiner eigenen Legende.","Draw a scene from your own legend."],
+  read:{h:"Die Legende von Arachne",x:"Vor langer Zeit lebte in Griechenland eine junge Frau, die Arachne hieß. Sie konnte besser weben als alle anderen Menschen. Ihre Bilder aus Stoff waren so schön, dass Leute von weit her kamen, um sie zu sehen. Arachne war sehr stolz. Sie sagte: „Ich webe sogar besser als die Göttin Athene!“ Athene hörte das und wurde wütend. Sie kam zu Arachne, und beide webten um die Wette. Obwohl Arachnes Bild perfekt war, zerstörte Athene es. Dann verwandelte die Göttin Arachne in eine Spinne. Deshalb, so erzählt die Legende, weben Spinnen bis heute ihre Netze.",gl:"weben = to weave · der Stoff = fabric · wütend = furious · um die Wette = in competition · die Spinne = spider · das Netz = web, net",
+   q:[["Was konnte Arachne besonders gut?","Weben",["Zeichnen","Singen"]],["Warum wurde Athene wütend?","Arachne sagte, dass sie besser webt als die Göttin.",["Arachne zerstörte ihr Bild.","Arachne wollte nicht weben."]],["Was passierte am Ende mit Arachne?","Sie wurde in eine Spinne verwandelt.",["Sie wurde eine Göttin.","Sie gewann einen Preis."]]]},
+  write:{x:"Erfinde eine eigene Halbgöttin oder einen eigenen Halbgott (50–60 Wörter): Wer sind die Eltern? Welche Fähigkeit hat sie oder er? Was würde sie oder er an einem normalen Schultag machen?",en:"Invent your own demigod (50–60 words): Who are the parents? What ability does she or he have? What would she or he do on a normal school day?",m:"Meine Halbgöttin heißt Nika. Ihre Mutter ist Lehrerin, und ihr Vater ist Apollon, der Gott der Musik. Nika kann jedes Instrument spielen, obwohl sie nie geübt hat. An einem normalen Schultag würde sie im Musikunterricht alle überraschen. Wenn sie singt, werden alle Menschen fröhlich. Aber sie muss ihr Geheimnis gut verstecken, weil Ungeheuer sie suchen.",ck:["würde + infinitive (imagining)","obwohl or weil with the verb at the end","at least one modal verb (kann, muss …)"]}}
+]}
+];
+
+// ---------- helpers ----------
+const $=document.getElementById("app"),KEY="remix1";
+let S=load(),L=null;
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)return s}catch(e){}return{done:{},xp:0,streak:0,last:0,words:{},texts:{},slow:false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function today(){const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pickN(a,n){return shuffle(a).slice(0,n)}
+function speak(t){try{const u=new SpeechSynthesisUtterance(String(t).replace(/___/g," "));u.lang="de-DE";u.rate=S.slow?0.7:0.92;const v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf("de")===0})[0];if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function spk(t){return '<button class="spk" data-a="say" data-t="'+esc(t)+'" aria-label="Listen">🔊</button>'}
+function key(w,l){return w+"-"+l}
+function norm(s){return String(s).trim().replace(/\s+/g," ").replace(/[.!?]+$/,"")}
+function fold(s){return norm(s).toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")}
+function plain(s){return String(s).replace(/[.,!?]/g,"")}
+function hint(s){return s.split(" ").map(function(p){return p[0]+p.slice(1).replace(/./g,"_")}).join(" ")}
+const ALL=[];W.forEach(function(w,wi){w.m.forEach(function(m,li){m.w.forEach(function(x){ALL.push({de:x[0],en:x[1],w:wi,l:li})})})});
+function dueWords(){const t=today();return ALL.filter(function(x){const s=S.words[x.de];return s&&s.d<=t})}
+function nextLesson(){for(let w=0;w<W.length;w++)for(let l=0;l<W[w].m.length;l++)if(!(key(w,l) in S.done))return[w,l];return null}
+function stars(n){return "★★★".slice(0,n)+"☆☆☆".slice(0,3-n)}
+function top_(title,back){return '<div class="bar"><button class="ic" data-a="'+(back||"home")+'">←</button><b>'+esc(title)+'</b><span></span></div>'}
+function show(h){$.innerHTML=h;try{window.scrollTo(0,0)}catch(e){}}
+
+// ---------- home ----------
+function home(){L=null;const nx=nextLesson(),due=dueWords().length;
+ let h='<div class="bar"><b>🎧 Deutsch Remix</b><span><span class="pill">🔥 '+S.streak+'</span><span class="pill">⭐ '+S.xp+'</span><button class="ic" data-a="settings" style="margin-left:6px">⚙️</button></span></div>';
+ if(nx){const m=W[nx[0]].m[nx[1]];h+='<button class="big" data-a="open" data-w="'+nx[0]+'" data-l="'+nx[1]+'">▶ Continue: '+esc(m.t)+'</button>'}
+ else h+='<div class="card c"><div class="fin">🎉</div><b>All 25 lessons done.</b><p class="mut">Keep your words fresh with the daily review.</p></div>';
+ h+='<button class="big sec" data-a="review"'+(due?'':' disabled')+'>🔁 Review'+(due?' ('+due+' words due)':' (nothing due today)')+'</button>';
+ h+='<p class="mut">About 10 minutes a day: one lesson, or one review. All lessons are open, so you can skip anything that is too easy.</p>';
+ W.forEach(function(w,wi){h+='<div class="world" style="--c:'+w.c+'"><span class="lv">'+w.lv+'</span><h2>'+w.e+' '+esc(w.n)+'</h2><div class="mut">'+esc(w.d)+'</div><div class="ls">';
+  w.m.forEach(function(m,li){const st=S.done[key(wi,li)];h+='<button class="l" data-a="open" data-w="'+wi+'" data-l="'+li+'"><i>'+m.e+'</i><span>'+esc(m.t)+'<small>'+esc(m.g.h)+(m.read?' · reading + writing':'')+'</small></span><em>'+(st?stars(st):'')+'</em></button>'});
+  h+='</div></div>'});
+ h+='<button class="big sec" data-a="parents">👪 Für Eltern: Status</button>';
+ show(h)}
+
+// ---------- lesson flow ----------
+function openLesson(w,l){const m=W[w].m[l];L={w:w,l:l,m:m,i:0,miss:0,mode:"lesson"};
+ let h=top_(W[w].n)+'<div class="card c"><div style="font-size:54px">'+m.e+'</div><h1>'+esc(m.t)+'</h1><p class="mut">8 words · '+esc(m.g.h)+' · practice'+(m.read?' · reading · writing':'')+'</p></div>';
+ h+='<button class="big" data-a="words">Start</button><button class="big sec" data-a="practice">Skip to practice</button>';show(h)}
+function words(){const m=L.m,x=m.w[L.i];
+ show(top_(m.t)+'<div class="prog"><i style="width:'+(100*L.i/m.w.length)+'%"></i></div><span class="tag">New word '+(L.i+1)+' / '+m.w.length+'</span><div class="card c"><div class="de">'+esc(x[0])+'</div><div class="en">'+esc(x[1])+'</div><p>'+spk(x[0])+'</p></div><button class="big" data-a="wnext">Next</button>');speak(x[0])}
+function grammar(){const g=L.m.g;let h=top_(L.m.t)+'<span class="tag">Grammar</span><h1>'+esc(g.h)+'</h1><div class="gram">'+g.x+'</div>';
+ g.ex.forEach(function(e){h+='<div class="ex"><div><b>'+esc(e[0])+'</b><small>'+esc(e[1])+'</small></div>'+spk(e[0])+'</div>'});
+ h+='<button class="big" data-a="practice">Practise</button>';show(h)}
+
+function mcWord(x,pool,mode){const others=pool.filter(function(o){return o[0]!==x[0]&&o[1]!==x[1]});
+ if(mode===1)return{ty:"mc",wd:x[0],tag:"Choose the German",q:x[1],ans:x[0],opts:shuffle([x[0]].concat(pickN(others,3).map(function(o){return o[0]}))),sp:x[0]};
+ if(mode===2)return{ty:"mc",wd:x[0],tag:"Listen and choose",q:"🔊",listen:x[0],ans:x[1],opts:shuffle([x[1]].concat(pickN(others,3).map(function(o){return o[1]}))),sp:x[0]};
+ return{ty:"mc",wd:x[0],tag:"What does it mean?",q:x[0],ans:x[1],opts:shuffle([x[1]].concat(pickN(others,3).map(function(o){return o[1]}))),sp:x[0],auto:x[0]}}
+function typeWord(x){return{ty:"type",wd:x[0],tag:"Write it in German",q:x[1],ans:x[0],sp:x[0]}}
+function startPractice(){const m=L.m;let a=m.w.map(function(x,i){return mcWord(x,m.w,i%3)});
+ let b=pickN(m.w,3).map(typeWord);
+ m.gap.forEach(function(g){b.push({ty:"mc",tag:"Fill the gap",q:g[0],sub:g[3],ans:g[1],opts:shuffle([g[1]].concat(g[2])),sp:g[0].replace("___",g[1])})});
+ m.s.forEach(function(s){b.push({ty:"build",tag:"Build the sentence",q:s[1],ans:s[0],alt:s[2]||[],sp:s[0]})});
+ L.q=shuffle(a).concat(shuffle(b));L.total=L.q.length;L.ok=0;L.stage="practice";ask()}
+function startReview(){const due=pickN(dueWords(),12);if(!due.length)return home();
+ L={mode:"review",miss:0,m:{t:"Review"}};
+ L.q=due.map(function(d,i){const pool=W[d.w].m[d.l].w,x=[d.de,d.en];return i%2?typeWord(x):mcWord(x,pool,1)});
+ L.total=L.q.length;L.ok=0;L.stage="practice";ask()}
+
+function ask(){const q=L.q[0];L.done=false;L.sel=[];
+ let h=top_(L.m.t,"quit")+'<div class="prog"><i style="width:'+(100*L.ok/L.total)+'%"></i></div>';
+ if(q.text)h+='<div class="txt"><b>'+esc(q.text.h)+'</b><br>'+esc(q.text.x)+'</div><div class="gl">'+esc(q.text.gl)+'</div>';
+ h+='<span class="tag">'+esc(q.tag)+'</span>';
+ if(q.listen)h+='<div class="card c">'+spk(q.listen)+'<p class="mut">Tap to hear it again. <a href="#" data-a="reveal">No sound?</a></p><div id="rv"></div></div>';
+ else h+='<div class="q">'+esc(q.q)+'</div>'+(q.sub?'<div class="mut">'+esc(q.sub)+'</div>':'');
+ if(q.ty==="mc"){h+='<div class="opts">';q.opts.forEach(function(o,i){h+='<button class="o" data-a="pick" data-i="'+i+'">'+esc(o)+'</button>'});h+='</div>'}
+ else if(q.ty==="build"){q.pool=shuffle(plain(q.ans).split(" ").map(function(t,i){return{t:t,i:i}}));h+='<div id="bz"></div>'}
+ else if(q.ty==="type"){h+='<div class="mut" style="font-size:18px;letter-spacing:2px;margin:8px 0">'+esc(hint(q.ans))+'</div><input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="keys">'+["ä","ö","ü","ß","Ä","Ö","Ü"].map(function(c){return '<button data-a="key" data-c="'+c+'">'+c+'</button>'}).join("")+'</div><button class="big" data-a="checkType">Check</button>'}
+ h+='<div id="fb"></div>';show(h);
+ if(q.ty==="build")drawBuild();
+ if(q.listen)speak(q.listen);else if(q.auto)speak(q.auto)}
+function drawBuild(){const q=L.q[0],z=document.getElementById("bz");if(!z)return;
+ let h='<div class="tiles ans">'+L.sel.map(function(p,k){return '<button class="t" data-a="untile" data-i="'+k+'">'+esc(p.t)+'</button>'}).join("")+'</div><div class="tiles">';
+ q.pool.forEach(function(p,k){if(L.sel.indexOf(p)<0)h+='<button class="t" data-a="tile" data-i="'+k+'">'+esc(p.t)+'</button>'});
+ h+='</div><button class="big" data-a="checkBuild"'+(L.sel.length===q.pool.length?'':' disabled')+'>Check</button>';z.innerHTML=h}
+function result(ok,note){const q=L.q[0];if(L.done)return;L.done=true;
+ if(q.first===undefined){q.first=ok;if(L.mode==="review"&&q.wd)grade(q.wd,ok)}
+ if(ok)L.ok++;else{L.miss++;L.again=true}
+ const f=document.getElementById("fb");
+ f.innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Richtig! ✓':'Not quite.')+'</b><br>'+(ok?'':'Correct answer: ')+'<b>'+esc(q.ty==="mc"&&q.sp&&!q.listen&&q.tag!=="What does it mean?"?q.sp:q.ans)+'</b>'+(q.listen?' <span class="mut">('+esc(q.listen)+')</span>':'')+(note?'<br><span class="mut">'+esc(note)+'</span>':'')+(q.sp?' '+spk(q.sp):'')+'</div><button class="big" data-a="next">Continue</button>';
+ if(ok&&q.sp&&!q.listen&&!q.auto)speak(q.sp)}
+function grade(de,ok){const s=S.words[de]||{b:0,d:0},t=today();if(ok){s.b=Math.min(5,s.b+1);s.d=t+[1,2,4,8,16,30][s.b]}else{s.b=0;s.d=t+1}S.words[de]=s;save()}
+function next(){const q=L.q.shift();if(L.again){L.again=false;if(q.ty==="mc")q.opts=shuffle(q.opts);L.q.push(q)}
+ if(L.q.length)return ask();
+ if(L.mode==="review")return finishReview();
+ if(L.stage==="practice"&&L.m.read)return startRead();
+ if(L.stage==="read")return writeTask();
+ finish()}
+function startRead(){const r=L.m.read;L.stage="read";L.q=r.q.map(function(x){return{ty:"mc",tag:"Reading",text:r,q:x[0],ans:x[1],opts:shuffle([x[1]].concat(x[2]))}});L.total+=L.q.length;ask()}
+function writeTask(){const w=L.m.write,k=key(L.w,L.l);L.stage="write";
+ show(top_(L.m.t,"quit")+'<span class="tag">Writing</span><div class="q" style="font-size:19px">'+esc(w.x)+'</div><div class="mut">'+esc(w.en)+'</div><p></p><textarea id="ta" placeholder="Schreib hier …">'+esc(S.texts[k]||"")+'</textarea><div class="keys">'+["ä","ö","ü","ß","Ä","Ö","Ü"].map(function(c){return '<button data-a="key" data-c="'+c+'">'+c+'</button>'}).join("")+'</div><div id="mod"></div><button class="big sec" data-a="model">Show a model answer</button><button class="big" data-a="wdone">Done</button>')}
+function finish(){const k=key(L.w,L.l),st=L.miss<=1?3:L.miss<=4?2:1,m=L.m,t=today();
+ S.done[k]=Math.max(S.done[k]||0,st);S.xp+=10+st*5;bump();if(window.DKStatus)DKStatus.log(S);
+ m.w.forEach(function(x){if(!S.words[x[0]])S.words[x[0]]={b:0,d:t+1}});save();
+ show('<div class="card c"><div class="fin">🎉</div><h1>'+esc(m.t)+' done</h1><div style="font-size:34px;color:#ffd166">'+stars(st)+'</div><p class="mut">'+L.miss+' mistake'+(L.miss===1?'':'s')+' · the new words come back in tomorrow\'s review</p></div><div class="card"><span class="tag">Say it at home today</span><div class="ex"><div><b>'+esc(m.say[0])+'</b><small>'+esc(m.say[1])+'</small></div>'+spk(m.say[0])+'</div></div><div class="card"><span class="tag">Sketch prompt</span><p><b>'+esc(m.draw[0])+'</b></p><p class="mut" id="dr"><a href="#" data-a="trans" data-t="'+esc(m.draw[1])+'">Show translation</a></p></div><button class="big" data-a="home">Back to overview</button>')}
+function finishReview(){S.xp+=5;bump();if(window.DKStatus)DKStatus.log(S);save();show('<div class="card c"><div class="fin">🔁</div><h1>Review done</h1><p class="mut">'+L.miss+' mistake'+(L.miss===1?'':'s')+'. Words you knew come back later, the others tomorrow.</p></div><button class="big" data-a="home">Back to overview</button>')}
+function bump(){const t=today();if(S.last===t)return;S.streak=S.last===t-1?S.streak+1:1;S.last=t}
+function settings(){show(top_("Settings")+'<div class="card"><h2>Voice</h2><p class="mut">The app uses the German voice of the phone. If you hear nothing or it sounds English, install German under Android Settings → System → Languages → Text-to-speech.</p><button class="big sec" data-a="say" data-t="Hallo! Schön, dass du da bist.">🔊 Test the voice</button><button class="big sec" data-a="slow">Slow speech: '+(S.slow?'on':'off')+'</button></div><div class="card"><h2>More practice online</h2><p class="mut">For listening and exam preparation, these free sources fit the levels of this course (internet needed):</p><p>DW „Nicos Weg“ A2 and B1: learngerman.dw.com<br>Goethe-Institut practice sets for the A2 and B1 exams: goethe.de</p></div><div class="card"><h2>Progress</h2><p class="mut">'+Object.keys(S.done).length+' of 25 lessons · '+Object.keys(S.words).length+' words in review</p><button class="big sec" data-a="reset">Reset all progress</button></div>')}
+
+function statusData(){const st=[],g=[];W.forEach(function(w,wi){g.push(w.m.length);w.m.forEach(function(m,li){st.push(S.done[key(wi,li)]||0)})});
+ return{a:"remix",d:st.join(""),g:g.join("."),s:S.streak||0,w:Object.keys(S.words).length,l:DKStatus.days(S),ld:S.last?DKStatus.iso(new Date(S.last*864e5+new Date().getTimezoneOffset()*6e4)):"",t:Math.floor(Date.now()/6e4)}}
+function parents(){show(top_("Status")+(window.DKStatus?DKStatus.html(statusData()):"<p>Der Status braucht einmal einen Start mit Internet.</p>"))}
+
+// ---------- actions ----------
+const A={
+ home:home,settings:settings,parents:parents,practice:startPractice,review:startReview,next:next,
+ open:function(t){openLesson(+t.dataset.w,+t.dataset.l)},
+ words:function(){L.i=0;words()},
+ wnext:function(){L.i++;if(L.i<L.m.w.length)words();else grammar()},
+ say:function(t){speak(t.dataset.t)},
+ quit:function(){if(confirm("Leave this session? Progress in it is lost."))home()},
+ reveal:function(){document.getElementById("rv").innerHTML='<div class="de">'+esc(L.q[0].listen)+'</div>'},
+ pick:function(t){if(L.done)return;const q=L.q[0],o=q.opts[+t.dataset.i],ok=o===q.ans;t.classList.add(ok?"ok":"no");result(ok)},
+ tile:function(t){if(L.done)return;L.sel.push(L.q[0].pool[+t.dataset.i]);drawBuild()},
+ untile:function(t){if(L.done)return;L.sel.splice(+t.dataset.i,1);drawBuild()},
+ checkBuild:function(){const q=L.q[0],got=L.sel.map(function(p){return p.t}).join(" ");const ok=[q.ans].concat(q.alt).some(function(a){return plain(a)===got});result(ok)},
+ key:function(t){const e=document.getElementById("inp")||document.getElementById("ta");if(!e)return;const s=e.selectionStart==null?e.value.length:e.selectionStart,n=e.selectionEnd==null?s:e.selectionEnd;e.value=e.value.slice(0,s)+t.dataset.c+e.value.slice(n);e.focus();try{e.setSelectionRange(s+1,s+1)}catch(x){}},
+ checkType:function(){if(L.done)return;const q=L.q[0],v=norm(document.getElementById("inp").value);if(!v)return;
+  if(v===q.ans)result(true);else if(fold(v)===fold(q.ans))result(true,"Almost perfect. Watch capital letters and umlauts: nouns start with a capital letter.");else result(false)},
+ model:function(){const w=L.m.write;document.getElementById("mod").innerHTML='<div class="txt">'+esc(w.m)+'</div><div class="card"><span class="tag">Check your own text</span>'+w.ck.map(function(c){return '<p>☐ '+esc(c)+'</p>'}).join("")+'<p class="mut">Tip: read your text aloud to someone in your family and ask them to correct one thing.</p></div>'},
+ wdone:function(){S.texts[key(L.w,L.l)]=document.getElementById("ta").value;save();finish()},
+ trans:function(t){document.getElementById("dr").textContent=t.dataset.t},
+ slow:function(){S.slow=!S.slow;save();settings()},
+ reset:function(){if(confirm("Really delete all progress?")){S={done:{},xp:0,streak:0,last:0,words:{},texts:{},slow:false};save();home()}}
+};
+document.addEventListener("click",function(e){const t=e.target.closest?e.target.closest("[data-a]"):null;if(!t)return;if(t.tagName==="A")e.preventDefault();const f=A[t.dataset.a];if(f)f(t)});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="inp"){if(L&&L.done)next();else A.checkType()}});
+try{speechSynthesis.getVoices()}catch(e){}
+window.__remix={W:W,get L(){return L},get S(){return S}};
+home();
+})();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})</script>
+</body>
+</html>

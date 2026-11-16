@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1030">
+<link rel="icon" href="icon-192.png">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Mission Deutsch</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b1030;color:#fff;font-family:system-ui,Roboto,sans-serif;overflow:hidden}
+body{background:radial-gradient(circle at 20% 10%,#27306e,#0b1030 60%)}
+#app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:10px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:17px;padding:4px 2px 10px}
+.top button{background:none;border:0;color:#fff;font-size:24px;padding:4px 10px}
+.pill{background:#ffffff22;border-radius:20px;padding:5px 11px;margin-left:5px}
+.scroll{flex:1;overflow-y:auto;padding-bottom:20px}
+h1{font-size:26px;margin:6px 0;text-align:center}
+h2{font-size:19px;margin:16px 0 8px}
+.sub{text-align:center;opacity:.8;margin:0 0 10px}
+.planet{border-radius:18px;padding:12px;margin-bottom:12px;background:#ffffff14}
+.planet.locked{opacity:.45}
+.ms{display:flex;gap:8px;flex-wrap:wrap}
+.m{flex:1 1 30%;min-width:88px;border:0;border-radius:14px;padding:10px 4px;font-size:14px;font-weight:700;color:#fff;background:#3b49c9}
+.m.done{background:#1f9d6b}.m.lock{background:#444a6b;color:#aaa}
+.m span{display:block;font-size:24px}
+.big{display:block;width:100%;border:0;border-radius:16px;padding:16px;margin:10px 0;font-size:20px;font-weight:800;color:#1a1a1a;background:#ffd23f}
+.big.alt{background:#5fe0ff}.big.grn{background:#7dff9a}
+.card{background:#fff;color:#1a1a3a;border-radius:22px;padding:22px 14px;text-align:center;margin:10px 0}
+.card .e{font-size:84px;line-height:1.1}
+.card .de{font-size:34px;font-weight:800;margin-top:6px}
+.card .en{font-size:19px;opacity:.65}
+.q{text-align:center;font-size:30px;font-weight:800;margin:14px 0 4px}
+.qs{text-align:center;opacity:.8;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.o{border:0;border-radius:16px;padding:14px 6px;background:#fff;color:#1a1a3a;font-size:18px;font-weight:700;min-height:92px}
+.o .e{font-size:42px;display:block}
+.o.ok{background:#7dff9a}.o.no{background:#ff8a8a}
+.bar{height:10px;background:#ffffff22;border-radius:6px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:#ffd23f;transition:width .3s}
+.robo{display:flex;gap:10px;align-items:center;background:#ffffff18;border-radius:16px;padding:10px;margin:8px 0;font-size:16px}
+.robo b{font-size:40px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:56px;margin:10px 0}
+.t{border:0;border-radius:12px;padding:10px 14px;font-size:20px;font-weight:700;background:#fff;color:#1a1a3a}
+.ans{background:#ffffff18;border-radius:14px;padding:8px}
+.ans .t{background:#ffd23f}
+#sky{position:relative;flex:1;overflow:hidden;border-radius:18px;background:#060920}
+.ast{position:absolute;top:-90px;width:84px;height:84px;border-radius:50%;border:0;background:#6b5b4a;font-size:44px;box-shadow:inset -8px -8px 0 #0004}
+.ast.boom{background:#ffd23f;transform:scale(1.5);opacity:0;transition:.3s}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;background:#060920;padding:6px;border-radius:14px}
+.c{aspect-ratio:1;border:0;border-radius:6px;background:#ffffff12;font-size:26px;padding:0}
+.pal{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.p{flex:0 0 54px;height:54px;border:3px solid transparent;border-radius:12px;background:#ffffff22;font-size:28px}
+.p.sel{border-color:#ffd23f}
+.fin{text-align:center;font-size:70px;margin:10px 0}
+small{opacity:.7}
+</style>
+</head>
+<body>
+<div id="app"><div style="padding:30px;font-size:18px;line-height:1.5"><b>Mission Deutsch wird geladen …</b><br><br>Bleibt dieser Text stehen, blockiert der Browser das Programm (JavaScript ist für diese Datei gesperrt).</div></div>
+<script>window.onerror=function(m,s,l){document.getElementById("app").innerHTML='<div style="padding:30px;font-size:18px">Fehler: '+m+' (Zeile '+l+')</div>'}</script>
+<script src="status.js"></script>
+<script>
+// ---------- Course content: [emoji, German, English] ----------
+const P=[
+{n:"Planet Hallo",e:"🌍",m:[
+ {t:"Say hi",e:"👋",w:[["👋","Hallo","Hello"],["🌅","Guten Morgen","Good morning"],["🌙","Gute Nacht","Good night"],["🚪","Tschüss","Bye"],["🙏","Danke","Thank you"],["🎁","Bitte","Please"]]},
+ {t:"How are you?",e:"🙂",w:[["👍","Ja","Yes"],["👎","Nein","No"],["😀","gut","good"],["😴","müde","tired"],["🍽️","Ich habe Hunger","I am hungry"],["🥤","Ich habe Durst","I am thirsty"]],s:[["Wie geht es dir?","How are you?"],["Mir geht es gut","I am fine"]]},
+ {t:"Family",e:"👨‍👩‍👦",w:[["👩","die Mama","mom"],["👨","der Papa","dad"],["👵","die Oma","grandma"],["👴","der Opa","grandpa"],["👦","der Bruder","brother"],["👧","die Schwester","sister"]],s:[["Das ist meine Oma","This is my grandma"]]},
+ {t:"Numbers 1–6",e:"🔢",w:[["1️⃣","eins","one"],["2️⃣","zwei","two"],["3️⃣","drei","three"],["4️⃣","vier","four"],["5️⃣","fünf","five"],["6️⃣","sechs","six"]]},
+ {t:"Colours",e:"🎨",w:[["🔴","rot","red"],["🔵","blau","blue"],["🟢","grün","green"],["🟡","gelb","yellow"],["⚫","schwarz","black"],["⚪","weiß","white"]]}
+]},
+{n:"Planet Rakete",e:"🚀",m:[
+ {t:"Space",e:"⭐",w:[["🚀","die Rakete","rocket"],["⭐","der Stern","star"],["🌕","der Mond","moon"],["☀️","die Sonne","sun"],["🌍","die Erde","Earth"],["🪐","der Planet","planet"]],s:[["Die Rakete ist rot","The rocket is red"]]},
+ {t:"Space crew",e:"👨‍🚀",w:[["🤖","der Roboter","robot"],["👽","das Alien","alien"],["👨‍🚀","der Astronaut","astronaut"],["🛸","das Ufo","UFO"],["☄️","der Komet","comet"],["🔭","das Teleskop","telescope"]],s:[["Der Roboter ist müde","The robot is tired"]]},
+ {t:"Tech",e:"💻",w:[["💻","der Computer","computer"],["📱","das Handy","phone"],["🎮","das Spiel","game"],["🔋","die Batterie","battery"],["💡","das Licht","light"],["📷","die Kamera","camera"]],s:[["Wo ist mein Handy?","Where is my phone?"]]},
+ {t:"Fast & slow",e:"💨",w:[["💨","schnell","fast"],["🐢","langsam","slow"],["🐘","groß","big"],["🐜","klein","small"],["🔥","heiß","hot"],["❄️","kalt","cold"]],s:[["Die Sonne ist heiß","The sun is hot"],["Ich fliege zum Mond","I fly to the moon"]]},
+ {t:"Countdown",e:"🔟",w:[["7️⃣","sieben","seven"],["8️⃣","acht","eight"],["9️⃣","neun","nine"],["🔟","zehn","ten"],["0️⃣","null","zero"],["🏁","Los!","Go!"]],s:[["drei zwei eins Los!","three two one Go!"]]}
+]},
+{n:"Planet Zuhause",e:"🏠",m:[
+ {t:"Food",e:"🍕",w:[["🍞","das Brot","bread"],["🧀","der Käse","cheese"],["🍎","der Apfel","apple"],["🍌","die Banane","banana"],["🍕","die Pizza","pizza"],["🍫","die Schokolade","chocolate"]],s:[["Ich mag Pizza","I like pizza"]]},
+ {t:"I would like…",e:"🥛",w:[["💧","das Wasser","water"],["🥛","die Milch","milk"],["🧃","der Saft","juice"],["🍴","essen","to eat"],["🥤","trinken","to drink"],["😋","lecker","yummy"]],s:[["Ich möchte Wasser bitte","I would like water please"],["Das ist lecker","That is yummy"]]},
+ {t:"At home",e:"🛏️",w:[["🏠","das Haus","house"],["🛏️","das Bett","bed"],["🚪","die Tür","door"],["🪑","der Stuhl","chair"],["🪟","das Fenster","window"],["🍳","die Küche","kitchen"]],s:[["Mama ist in der Küche","Mom is in the kitchen"]]},
+ {t:"Doing things",e:"🏃",w:[["😴","schlafen","to sleep"],["🎮","spielen","to play"],["🏃","laufen","to run"],["📖","lesen","to read"],["🎵","singen","to sing"],["🤝","helfen","to help"]],s:[["Ich spiele gern","I like to play"],["Ich bin müde","I am tired"]]},
+ {t:"Family talk",e:"❤️",w:[["❤️","Ich hab dich lieb","I love you"],["🤷","Ich weiß nicht","I don't know"],["❓","Was ist das?","What is that?"],["🆘","Hilfe!","Help!"],["😂","lustig","funny"],["🎉","Super!","Great!"]],s:[["Kannst du mir helfen?","Can you help me?"]]}
+]},
+{n:"Planet Block",e:"🧱",m:[
+ {t:"Blocks",e:"💎",w:[["🧱","der Block","block"],["🌳","der Baum","tree"],["🪨","der Stein","stone"],["🪵","das Holz","wood"],["💎","der Diamant","diamond"],["🔥","das Feuer","fire"]],s:[["Ich habe einen Diamanten","I have a diamond"]]},
+ {t:"Tools",e:"⚔️",w:[["⚔️","das Schwert","sword"],["⛏️","die Spitzhacke","pickaxe"],["🛡️","der Schild","shield"],["🏹","der Bogen","bow"],["🗝️","der Schlüssel","key"],["📦","die Kiste","chest"]],s:[["Wo ist mein Schwert?","Where is my sword?"]]},
+ {t:"Creatures",e:"🧟",w:[["🧟","der Zombie","zombie"],["🕷️","die Spinne","spider"],["🐷","das Schwein","pig"],["🐄","die Kuh","cow"],["🐑","das Schaf","sheep"],["🐺","der Wolf","wolf"]],s:[["Der Zombie ist langsam","The zombie is slow"]]},
+ {t:"Actions",e:"🔨",w:[["🔨","bauen","to build"],["⛏️","graben","to dig"],["🔍","suchen","to search"],["🦘","springen","to jump"],["🤺","kämpfen","to fight"],["🎒","sammeln","to collect"]],s:[["Ich baue ein Haus","I build a house"],["Ich suche Diamanten","I search for diamonds"]]},
+ {t:"Places",e:"🏰",w:[["⛰️","der Berg","mountain"],["🕳️","die Höhle","cave"],["🌊","das Meer","sea"],["🏜️","die Wüste","desert"],["🌲","der Wald","forest"],["🏰","die Burg","castle"]],s:[["Die Höhle ist dunkel","The cave is dark"],["Ich baue eine große Burg","I build a big castle"]]}
+]},
+{n:"Planet Ich & Du",e:"🫵",k:2,m:[
+ {t:"I am, you are",e:"🙋",w:[["🙋","ich bin","I am"],["🫵","du bist","you are"],["👦","er ist","he is"],["👧","sie ist","she is"],["👨‍👩‍👦","wir sind","we are"],["🚫","nicht","not"],["➕","auch","also / too"],["💯","sehr","very"]],
+  s:[["Ich bin nicht müde","I am not tired"],["Du bist sehr schnell","You are very fast"]],
+  d:[["Bist du müde?","Are you tired?","Nein, ich bin nicht müde.","No, I am not tired."],["Wer ist das?","Who is that?","Das ist mein Bruder.","That is my brother."],["Wie heißt du?","What is your name?","Ich heiße Robo.","My name is Robo."]]},
+ {t:"Feelings",e:"😊",w:[["😊","glücklich","happy"],["😢","traurig","sad"],["😡","wütend","angry"],["🤒","krank","sick"],["😱","Ich habe Angst","I am scared"],["🥱","langweilig","boring"],["🤩","aufgeregt","excited"],["😌","ruhig","calm"]],
+  s:[["Ich bin heute glücklich","I am happy today"],["Warum bist du traurig?","Why are you sad?"]],
+  d:[["Wie geht es dir?","How are you?","Mir geht es gut, danke.","I am fine, thanks."],["Bist du krank?","Are you sick?","Ja, ich bin krank.","Yes, I am sick."],["Hast du Angst?","Are you scared?","Nein, ich habe keine Angst.","No, I am not scared."]]},
+ {t:"My body",e:"🖐️",w:[["🗣️","der Kopf","head"],["🖐️","die Hand","hand"],["🦶","der Fuß","foot"],["👁️","das Auge","eye"],["👂","das Ohr","ear"],["👄","der Mund","mouth"],["👃","die Nase","nose"],["🫃","der Bauch","tummy"]],
+  s:[["Mein Kopf tut weh","My head hurts"],["Ich habe zwei Hände","I have two hands"]],
+  d:[["Was tut weh?","What hurts?","Mein Bauch tut weh.","My tummy hurts."],["Wie viele Augen hast du?","How many eyes do you have?","Ich habe zwei Augen.","I have two eyes."],["Ist deine Hand kalt?","Is your hand cold?","Ja, meine Hand ist kalt.","Yes, my hand is cold."]]},
+ {t:"Question words",e:"❓",w:[["🕵️","wer","who"],["❓","was","what"],["📍","wo","where"],["⏰","wann","when"],["🤔","warum","why"],["🛠️","wie","how"],["🔢","wie viele","how many"],["👉","welche","which"]],
+  s:[["Wo ist Papa?","Where is dad?"],["Was machst du?","What are you doing?"]],
+  d:[["Wo bist du?","Where are you?","Ich bin in der Küche.","I am in the kitchen."],["Was machst du?","What are you doing?","Ich spiele ein Spiel.","I am playing a game."],["Wann essen wir?","When do we eat?","Wir essen jetzt.","We eat now."]]},
+ {t:"I can, I want",e:"💪",w:[["🎒","ich habe","I have"],["🤲","du hast","you have"],["💚","ich mag","I like"],["🙌","ich will","I want"],["💪","ich kann","I can"],["📋","ich muss","I must"],["😍","gern","gladly / like to"],["⚖️","lieber","rather"]],
+  s:[["Ich kann schnell laufen","I can run fast"],["Ich will ein Spiel spielen","I want to play a game"]],
+  d:[["Was magst du?","What do you like?","Ich mag Raketen.","I like rockets."],["Kannst du schwimmen?","Can you swim?","Ja, ich kann schwimmen.","Yes, I can swim."],["Was willst du trinken?","What do you want to drink?","Ich will Saft, bitte.","I want juice, please."]]}
+]},
+{n:"Planet Zeit",e:"⏰",k:2,m:[
+ {t:"Days",e:"📅",w:[["Mo","Montag","Monday"],["Di","Dienstag","Tuesday"],["Mi","Mittwoch","Wednesday"],["Do","Donnerstag","Thursday"],["Fr","Freitag","Friday"],["Sa","Samstag","Saturday"],["So","Sonntag","Sunday"],["📅","heute","today"]],
+  s:[["Heute ist Samstag","Today is Saturday"],["Am Montag habe ich Schule","On Monday I have school"]],
+  d:[["Welcher Tag ist heute?","Which day is it today?","Heute ist Sonntag.","Today is Sunday."],["Wann kommt Oma?","When is grandma coming?","Oma kommt am Freitag.","Grandma comes on Friday."],["Hast du heute Schule?","Do you have school today?","Nein, heute habe ich keine Schule.","No, I have no school today."]]},
+ {t:"Now & later",e:"⏳",w:[["➡️","morgen","tomorrow"],["⬅️","gestern","yesterday"],["⏱️","jetzt","now"],["⏳","später","later"],["🌞","der Tag","day"],["🌃","die Nacht","night"],["🗓️","die Woche","week"],["🎆","das Jahr","year"]],
+  s:[["Ich komme später","I will come later"],["Morgen spielen wir zusammen","Tomorrow we play together"]],
+  d:[["Wann spielen wir?","When do we play?","Wir spielen später.","We play later."],["Kommst du jetzt?","Are you coming now?","Ja, ich komme jetzt.","Yes, I am coming now."],["Was machen wir morgen?","What are we doing tomorrow?","Morgen gehen wir in den Park.","Tomorrow we go to the park."]]},
+ {t:"Big numbers",e:"💯",w:[["11","elf","eleven"],["12","zwölf","twelve"],["13","dreizehn","thirteen"],["15","fünfzehn","fifteen"],["20","zwanzig","twenty"],["30","dreißig","thirty"],["50","fünfzig","fifty"],["100","hundert","one hundred"]],
+  s:[["Ich habe zwanzig Blöcke","I have twenty blocks"],["Opa ist sehr alt","Grandpa is very old"]],
+  d:[["Wie alt bist du?","How old are you?","Ich bin acht Jahre alt.","I am eight years old."],["Wie viele Sterne hast du?","How many stars do you have?","Ich habe zwölf Sterne.","I have twelve stars."],["Wie alt ist Oma?","How old is grandma?","Das weiß ich nicht.","I don't know that."]]},
+ {t:"Weather",e:"🌦️",w:[["🌧️","der Regen","rain"],["⛄","der Schnee","snow"],["🌬️","der Wind","wind"],["☁️","die Wolke","cloud"],["🌡️","warm","warm"],["🌦️","das Wetter","weather"],["💦","nass","wet"],["⛈️","das Gewitter","thunderstorm"]],
+  s:[["Heute ist es warm","Today it is warm"],["Ich mag den Schnee","I like the snow"]],
+  d:[["Wie ist das Wetter?","How is the weather?","Es regnet.","It is raining."],["Ist dir kalt?","Are you cold?","Nein, mir ist warm.","No, I am warm."],["Magst du Schnee?","Do you like snow?","Ja, ich mag Schnee sehr.","Yes, I like snow a lot."]]},
+ {t:"My day",e:"🪥",w:[["🛌","aufstehen","to get up"],["🥣","das Frühstück","breakfast"],["🪥","Zähne putzen","to brush teeth"],["👕","anziehen","to get dressed"],["🚿","duschen","to shower"],["🥪","das Mittagessen","lunch"],["🍲","das Abendessen","dinner"],["🌜","ins Bett gehen","to go to bed"]],
+  s:[["Ich muss Zähne putzen","I must brush my teeth"],["Das Frühstück ist fertig","Breakfast is ready"]],
+  d:[["Was gibt es zum Abendessen?","What is for dinner?","Es gibt Pizza.","There is pizza."],["Hast du Zähne geputzt?","Did you brush your teeth?","Ja, schon fertig.","Yes, already done."],["Wann gehst du ins Bett?","When do you go to bed?","Um acht Uhr.","At eight o'clock."]]}
+]},
+{n:"Planet Freunde",e:"🎒",k:2,m:[
+ {t:"School",e:"🏫",w:[["🏫","die Schule","school"],["📕","das Buch","book"],["✏️","der Stift","pen"],["📓","das Heft","notebook"],["👨‍🏫","der Lehrer","teacher"],["🎒","der Rucksack","backpack"],["🧠","lernen","to learn"],["✍️","schreiben","to write"]],
+  s:[["Ich lerne Deutsch","I am learning German"],["Wo ist mein Rucksack?","Where is my backpack?"]],
+  d:[["Wie war die Schule?","How was school?","Die Schule war gut.","School was good."],["Was lernst du?","What are you learning?","Ich lerne Deutsch.","I am learning German."],["Wo ist dein Buch?","Where is your book?","Mein Buch ist im Rucksack.","My book is in the backpack."]]},
+ {t:"Friends",e:"🧑‍🤝‍🧑",w:[["🧑‍🤝‍🧑","der Freund","friend"],["👭","die Freundin","friend (girl)"],["🧒","das Kind","child"],["👦","der Junge","boy"],["👧","das Mädchen","girl"],["🤝","zusammen","together"],["🧍","allein","alone"],["🏷️","der Name","name"]],
+  s:[["Das ist mein Freund","This is my friend"],["Wir spielen zusammen","We play together"]],
+  d:[["Wer ist dein Freund?","Who is your friend?","Mein Freund heißt Tom.","My friend is called Tom."],["Spielst du allein?","Are you playing alone?","Nein, wir spielen zusammen.","No, we play together."],["Wie ist dein Name?","What is your name?","Mein Name ist Robo.","My name is Robo."]]},
+ {t:"Play",e:"⚽",w:[["⚽","der Ball","ball"],["🚲","das Fahrrad","bike"],["🧸","das Spielzeug","toy"],["🖍️","malen","to draw"],["🏊","schwimmen","to swim"],["💃","tanzen","to dance"],["🏆","gewinnen","to win"],["🥈","verlieren","to lose"]],
+  s:[["Ich fahre gern Fahrrad","I like to ride my bike"],["Ich will gewinnen","I want to win"]],
+  d:[["Was spielst du gern?","What do you like to play?","Ich spiele gern Fußball.","I like to play football."],["Wer hat gewonnen?","Who won?","Ich habe gewonnen!","I won!"],["Willst du malen?","Do you want to draw?","Nein, ich will lieber schwimmen.","No, I would rather swim."]]},
+ {t:"Animals",e:"🐶",w:[["🐶","der Hund","dog"],["🐱","die Katze","cat"],["🐴","das Pferd","horse"],["🐦","der Vogel","bird"],["🐟","der Fisch","fish"],["🐭","die Maus","mouse"],["🐰","der Hase","rabbit"],["🐻","der Bär","bear"]],
+  s:[["Der Hund ist groß","The dog is big"],["Die Katze schläft","The cat is sleeping"]],
+  d:[["Hast du ein Haustier?","Do you have a pet?","Ja, ich habe einen Hund.","Yes, I have a dog."],["Was ist dein Lieblingstier?","What is your favourite animal?","Mein Lieblingstier ist der Bär.","My favourite animal is the bear."],["Wo ist die Katze?","Where is the cat?","Die Katze ist im Bett.","The cat is in the bed."]]},
+ {t:"Cool or silly",e:"😎",w:[["😎","toll","cool / great"],["🙄","blöd","silly / stupid"],["🪶","einfach","easy"],["🏋️","schwer","hard / heavy"],["✅","richtig","right"],["❌","falsch","wrong"],["✨","neu","new"],["🏚️","alt","old"]],
+  s:[["Das Spiel ist toll","The game is great"],["Das ist nicht schwer","That is not hard"]],
+  d:[["Wie findest du das Spiel?","How do you like the game?","Ich finde es toll.","I think it is great."],["Ist das richtig?","Is that right?","Nein, das ist falsch.","No, that is wrong."],["Ist Deutsch schwer?","Is German hard?","Nein, Deutsch ist einfach.","No, German is easy."]]}
+]},
+{n:"Planet Lecker",e:"🍽️",k:2,m:[
+ {t:"Meals",e:"🍝",w:[["🥚","das Ei","egg"],["🍝","die Nudeln","pasta"],["🍚","der Reis","rice"],["🥔","die Kartoffel","potato"],["🥩","das Fleisch","meat"],["🥣","die Suppe","soup"],["🥗","der Salat","salad"],["🌭","die Wurst","sausage"]],
+  s:[["Ich esse gern Nudeln","I like to eat pasta"],["Ich mag keine Suppe","I don't like soup"]],
+  d:[["Was möchtest du essen?","What would you like to eat?","Ich möchte Nudeln, bitte.","I would like pasta, please."],["Magst du Salat?","Do you like salad?","Nein, ich mag keinen Salat.","No, I don't like salad."],["Hast du Hunger?","Are you hungry?","Ja, ich habe großen Hunger.","Yes, I am very hungry."]]},
+ {t:"Sweet & fresh",e:"🍓",w:[["🍰","der Kuchen","cake"],["🍦","das Eis","ice cream"],["🍓","die Erdbeere","strawberry"],["🍊","die Orange","orange"],["🍅","die Tomate","tomato"],["🥕","die Karotte","carrot"],["🍬","süß","sweet"],["🧂","das Salz","salt"]],
+  s:[["Das Eis ist sehr kalt","The ice cream is very cold"],["Der Kuchen ist süß","The cake is sweet"]],
+  d:[["Möchtest du ein Eis?","Would you like an ice cream?","Ja, sehr gern!","Yes, I'd love one!"],["Was ist dein Lieblingsessen?","What is your favourite food?","Mein Lieblingsessen ist Kuchen.","My favourite food is cake."],["Ist die Erdbeere süß?","Is the strawberry sweet?","Ja, sie ist sehr süß.","Yes, it is very sweet."]]},
+ {t:"At the table",e:"🍴",w:[["🍽️","der Teller","plate"],["🥛","das Glas","glass"],["🍴","die Gabel","fork"],["🥄","der Löffel","spoon"],["🔪","das Messer","knife"],["🪑","der Tisch","table"],["😮‍💨","satt","full (not hungry)"],["🔁","noch mehr","more"]],
+  s:[["Ich bin satt","I am full"],["Kann ich noch mehr haben?","Can I have more?"]],
+  d:[["Möchtest du noch mehr?","Would you like more?","Nein danke, ich bin satt.","No thanks, I am full."],["Wo ist mein Löffel?","Where is my spoon?","Der Löffel ist auf dem Tisch.","The spoon is on the table."],["Schmeckt es dir?","Do you like the taste?","Ja, es schmeckt lecker.","Yes, it tastes yummy."]]},
+ {t:"In the kitchen",e:"👨‍🍳",w:[["👨‍🍳","kochen","to cook"],["✂️","schneiden","to cut"],["👅","probieren","to try / taste"],["🛒","kaufen","to buy"],["🧲","brauchen","to need"],["🫴","nehmen","to take"],["🎁","geben","to give"],["🧼","waschen","to wash"]],
+  s:[["Papa kocht heute","Dad is cooking today"],["Ich brauche einen Löffel","I need a spoon"]],
+  d:[["Kannst du mir helfen?","Can you help me?","Ja, ich helfe dir.","Yes, I will help you."],["Was brauchst du?","What do you need?","Ich brauche ein Glas.","I need a glass."],["Willst du probieren?","Do you want to try it?","Ja, ich will probieren.","Yes, I want to try it."]]},
+ {t:"Polite words",e:"🙇",w:[["🙇","Entschuldigung","Sorry / excuse me"],["👌","Kein Problem","No problem"],["🍽️","Guten Appetit","Enjoy your meal"],["🤷","vielleicht","maybe"],["☑️","natürlich","of course"],["🎯","genau","exactly"],["✋","Moment mal","Wait a moment"],["🤗","Gern geschehen","You're welcome"]],
+  s:[["Entschuldigung, das war ich","Sorry, that was me"],["Vielleicht komme ich später","Maybe I will come later"]],
+  d:[["Danke für deine Hilfe!","Thanks for your help!","Gern geschehen.","You're welcome."],["Entschuldigung!","Sorry!","Kein Problem.","No problem."],["Kommst du mit?","Are you coming along?","Vielleicht später.","Maybe later."]]}
+]},
+{n:"Planet Stadt",e:"🚌",k:2,m:[
+ {t:"On the move",e:"🚗",w:[["🚗","das Auto","car"],["🚌","der Bus","bus"],["🚆","der Zug","train"],["✈️","das Flugzeug","plane"],["🚢","das Schiff","ship"],["🛣️","die Straße","street"],["🚙","fahren","to drive / ride"],["🚶","gehen","to go / walk"]],
+  s:[["Wir fahren mit dem Zug","We go by train"],["Ich gehe nach Hause","I am going home"]],
+  d:[["Wie fahren wir zu Oma?","How do we get to grandma?","Wir fahren mit dem Auto.","We go by car."],["Wohin gehst du?","Where are you going?","Ich gehe nach Hause.","I am going home."],["Ist der Bus schon da?","Is the bus here yet?","Nein, der Bus kommt später.","No, the bus comes later."]]},
+ {t:"Places in town",e:"🏪",w:[["🏪","der Laden","shop"],["🏞️","der Park","park"],["🛝","der Spielplatz","playground"],["🏊","das Schwimmbad","swimming pool"],["🎬","das Kino","cinema"],["🍽️","das Restaurant","restaurant"],["🚉","der Bahnhof","train station"],["🦁","der Zoo","zoo"]],
+  s:[["Wir gehen in den Zoo","We are going to the zoo"],["Der Spielplatz ist toll","The playground is great"]],
+  d:[["Wohin gehen wir heute?","Where are we going today?","Wir gehen ins Kino.","We are going to the cinema."],["Wo ist Mama?","Where is mom?","Mama ist im Laden.","Mom is in the shop."],["Willst du auf den Spielplatz?","Do you want to go to the playground?","Ja, ich will auf den Spielplatz!","Yes, I want to go to the playground!"]]},
+ {t:"Which way?",e:"🧭",w:[["⬅️","links","left"],["➡️","rechts","right"],["⬆️","geradeaus","straight ahead"],["📍","hier","here"],["👉","dort","there"],["🔼","oben","up / above"],["🔽","unten","down / below"],["🌄","weit","far"]],
+  s:[["Der Park ist dort","The park is there"],["Wir gehen nach links","We go left"]],
+  d:[["Wo ist der Bahnhof?","Where is the station?","Geradeaus und dann rechts.","Straight ahead and then right."],["Ist es weit?","Is it far?","Nein, es ist nicht weit.","No, it is not far."],["Wo bist du?","Where are you?","Ich bin hier oben!","I am up here!"]]},
+ {t:"Clothes",e:"🧥",w:[["🧥","die Jacke","jacket"],["👖","die Hose","trousers"],["👟","der Schuh","shoe"],["👕","das T-Shirt","T-shirt"],["🧢","die Mütze","cap / hat"],["🧶","der Pullover","jumper"],["🧦","die Socke","sock"],["👓","die Brille","glasses"]],
+  s:[["Ich brauche meine Jacke","I need my jacket"],["Wo sind meine Schuhe?","Where are my shoes?"]],
+  d:[["Wo ist deine Jacke?","Where is your jacket?","Meine Jacke ist im Auto.","My jacket is in the car."],["Ist dir kalt?","Are you cold?","Ja, ich brauche einen Pullover.","Yes, I need a jumper."],["Welche Mütze willst du?","Which cap do you want?","Ich will die blaue Mütze.","I want the blue cap."]]},
+ {t:"Shopping",e:"💶",w:[["💶","das Geld","money"],["💰","teuer","expensive"],["🪙","billig","cheap"],["🧾","bezahlen","to pay"],["🎁","das Geschenk","present"],["🏷️","Was kostet das?","How much is that?"],["🛍️","einkaufen","to go shopping"],["🤲","bekommen","to get"]],
+  s:[["Das ist zu teuer","That is too expensive"],["Ich habe kein Geld","I have no money"]],
+  d:[["Was kostet das?","How much is that?","Das kostet fünf Euro.","That costs five euros."],["Was möchtest du kaufen?","What would you like to buy?","Ich möchte ein Geschenk kaufen.","I would like to buy a present."],["Wer bezahlt?","Who is paying?","Papa bezahlt.","Dad is paying."]]}
+]},
+{n:"Planet Abenteuer",e:"🛰️",k:2,m:[
+ {t:"Deep space",e:"🌌",w:[["🌌","die Galaxie","galaxy"],["⚫","das schwarze Loch","black hole"],["🛰️","der Satellit","satellite"],["🏗️","die Raumstation","space station"],["⛑️","der Helm","helmet"],["🧲","die Schwerkraft","gravity"],["🛬","landen","to land"],["🛫","starten","to take off"]],
+  s:[["Die Rakete startet jetzt","The rocket takes off now"],["Wir landen auf dem Mond","We land on the moon"]],
+  d:[["Wohin fliegen wir?","Where are we flying to?","Wir fliegen zur Raumstation.","We fly to the space station."],["Wo ist dein Helm?","Where is your helmet?","Mein Helm ist hier.","My helmet is here."],["Bist du bereit?","Are you ready?","Ja, wir können starten!","Yes, we can take off!"]]},
+ {t:"Game talk",e:"🎮",w:[["🪜","das Level","level"],["🔢","der Punkt","point"],["❤️","das Leben","life"],["👾","der Gegner","enemy"],["👥","das Team","team"],["💰","der Schatz","treasure"],["🗺️","die Karte","map"],["🪤","die Falle","trap"]],
+  s:[["Ich habe noch drei Leben","I still have three lives"],["Der Schatz ist in der Höhle","The treasure is in the cave"]],
+  d:[["Welches Level spielst du?","Which level are you playing?","Ich spiele Level zehn.","I am playing level ten."],["Wie viele Punkte hast du?","How many points do you have?","Ich habe hundert Punkte.","I have one hundred points."],["Wo ist der Schatz?","Where is the treasure?","Schau auf die Karte!","Look at the map!"]]},
+ {t:"Building",e:"🏗️",w:[["🧱","die Wand","wall"],["🏠","das Dach","roof"],["⬛","der Boden","floor"],["🪜","die Treppe","stairs"],["🌉","die Brücke","bridge"],["🗼","der Turm","tower"],["🌻","der Garten","garden"],["🚧","der Zaun","fence"]],
+  s:[["Ich baue einen großen Turm","I am building a big tower"],["Das Haus hat ein rotes Dach","The house has a red roof"]],
+  d:[["Was baust du?","What are you building?","Ich baue eine Brücke.","I am building a bridge."],["Was fehlt noch?","What is still missing?","Das Dach fehlt noch.","The roof is still missing."],["Ist der Turm fertig?","Is the tower finished?","Nein, noch nicht.","No, not yet."]]},
+ {t:"Strong & dark",e:"⚡",w:[["🦾","stark","strong"],["🪫","schwach","weak"],["☠️","gefährlich","dangerous"],["🔒","sicher","safe"],["🌑","dunkel","dark"],["🔆","hell","bright"],["📭","leer","empty"],["📬","voll","full"]],
+  s:[["Die Höhle ist gefährlich","The cave is dangerous"],["Meine Kiste ist voll","My chest is full"]],
+  d:[["Ist es hier sicher?","Is it safe here?","Nein, es ist gefährlich!","No, it is dangerous!"],["Ist die Batterie leer?","Is the battery empty?","Ja, die Batterie ist leer.","Yes, the battery is empty."],["Warum ist es so dunkel?","Why is it so dark?","Das Licht ist aus.","The light is off."]]},
+ {t:"Team calls",e:"📣",w:[["🏃","Komm mit!","Come along!"],["✋","Warte!","Wait!"],["⚠️","Pass auf!","Watch out!"],["👀","Schau mal!","Look!"],["☝️","Ich bin dran","It's my turn"],["🫵","Du bist dran","It's your turn"],["🔁","Noch einmal","Once more"],["🏁","Fertig!","Done!"]],
+  s:[["Warte, ich komme mit!","Wait, I am coming along!"],["Schau mal, ein Diamant!","Look, a diamond!"]],
+  d:[["Wer ist dran?","Whose turn is it?","Ich bin dran!","It's my turn!"],["Bist du fertig?","Are you done?","Ja, fertig!","Yes, done!"],["Spielen wir noch einmal?","Shall we play once more?","Ja, noch einmal!","Yes, once more!"]]}
+]},
+{n:"Planet Geschichten",e:"📖",k:2,m:[
+ {t:"Yesterday",e:"⏪",w:[["⏪","ich war","I was"],["👜","ich hatte","I had"],["🎮","ich habe gespielt","I played"],["🍴","ich habe gegessen","I ate"],["👀","ich habe gesehen","I saw"],["🚶","ich bin gegangen","I went"],["🛠️","ich habe gemacht","I made / did"],["😴","ich habe geschlafen","I slept"]],
+  s:[["Ich war im Park","I was in the park"],["Ich habe Pizza gegessen","I ate pizza"]],
+  d:[["Was hast du heute gemacht?","What did you do today?","Ich habe ein Spiel gespielt.","I played a game."],["Wo warst du?","Where were you?","Ich war in der Schule.","I was at school."],["Was hast du gegessen?","What did you eat?","Ich habe Nudeln gegessen.","I ate pasta."]]},
+ {t:"And, but, because",e:"🔗",w:[["➕","und","and"],["🔀","oder","or"],["↩️","aber","but"],["💡","weil","because"],["⏭️","dann","then"],["🥇","zuerst","first"],["🔚","am Ende","in the end"],["♾️","immer","always"]],
+  s:[["Ich mag Pizza und Nudeln","I like pizza and pasta"],["Ich bin müde, aber glücklich","I am tired but happy"]],
+  d:[["Möchtest du Saft oder Wasser?","Would you like juice or water?","Ich möchte Saft, bitte.","I would like juice, please."],["Warum bist du müde?","Why are you tired?","Weil ich viel gespielt habe.","Because I played a lot."],["Was machen wir zuerst?","What do we do first?","Zuerst essen wir, dann spielen wir.","First we eat, then we play."]]},
+ {t:"People",e:"🧑‍⚕️",w:[["🧑‍⚕️","der Arzt","doctor"],["👮","der Polizist","police officer"],["🧑‍🍳","der Koch","cook"],["🧑‍✈️","der Pilot","pilot"],["🧑‍🌾","der Bauer","farmer"],["👨","der Mann","man"],["👩","die Frau","woman"],["👶","das Baby","baby"]],
+  s:[["Der Pilot fliegt das Flugzeug","The pilot flies the plane"],["Ich will Astronaut werden","I want to become an astronaut"]],
+  d:[["Was willst du werden?","What do you want to be?","Ich will Pilot werden.","I want to be a pilot."],["Wer ist der Mann?","Who is the man?","Das ist mein Opa.","That is my grandpa."],["Bist du krank?","Are you sick?","Ja, ich muss zum Arzt.","Yes, I must go to the doctor."]]},
+ {t:"Nature",e:"🌻",w:[["🌻","die Blume","flower"],["🌱","das Gras","grass"],["🏞️","der Fluss","river"],["🛶","der See","lake"],["🌤️","der Himmel","sky"],["🏖️","der Strand","beach"],["🏝️","die Insel","island"],["🐾","das Tier","animal"]],
+  s:[["Der Himmel ist blau","The sky is blue"],["Wir schwimmen im See","We swim in the lake"]],
+  d:[["Wo warst du in den Ferien?","Where were you in the holidays?","Ich war am Strand.","I was at the beach."],["Welche Farbe hat das Gras?","What colour is the grass?","Das Gras ist grün.","The grass is green."],["Was siehst du am Himmel?","What do you see in the sky?","Ich sehe einen Vogel.","I see a bird."]]},
+ {t:"How I feel",e:"💬",w:[["🥳","Ich freue mich","I am looking forward / glad"],["🤕","Das tut weh","That hurts"],["🥶","Mir ist kalt","I am cold"],["😑","Mir ist langweilig","I am bored"],["🥺","Ich vermisse dich","I miss you"],["🙅","Keine Lust","Don't feel like it"],["🎢","Das macht Spaß","That is fun"],["🦚","Ich bin stolz","I am proud"]],
+  s:[["Ich freue mich auf morgen","I am looking forward to tomorrow"],["Deutsch macht Spaß","German is fun"]],
+  d:[["Macht das Spiel Spaß?","Is the game fun?","Ja, das macht Spaß!","Yes, that is fun!"],["Was ist los?","What is the matter?","Mir ist langweilig.","I am bored."],["Kommst du mit einkaufen?","Are you coming shopping?","Nein, ich habe keine Lust.","No, I don't feel like it."]]}
+]},
+{n:"Planet Gespräch",e:"💬",k:2,m:[
+ {t:"About me",e:"🪪",w:[["🏡","wohnen","to live (somewhere)"],["🛬","kommen","to come"],["🗺️","das Land","country"],["🏙️","die Stadt","city"],["🗣️","die Sprache","language"],["🇩🇪","Deutsch","German"],["🇬🇧","Englisch","English"],["💬","sprechen","to speak"]],
+  s:[["Ich spreche Englisch und Deutsch","I speak English and German"],["Ich wohne in einer Stadt","I live in a city"]],
+  d:[["Sprichst du Deutsch?","Do you speak German?","Ja, ein bisschen.","Yes, a little."],["Wo wohnst du?","Where do you live?","Ich wohne in einem Haus.","I live in a house."],["Welche Sprachen sprichst du?","Which languages do you speak?","Ich spreche Englisch und Deutsch.","I speak English and German."]]},
+ {t:"Plans",e:"🗓️",w:[["📝","der Plan","plan"],["💡","die Idee","idea"],["🎉","das Wochenende","weekend"],["🏖️","die Ferien","holidays"],["🚪","besuchen","to visit"],["🏠","bleiben","to stay"],["🙋","mitkommen","to come along"],["🕹️","Lust haben","to feel like it"]],
+  s:[["Ich habe eine Idee","I have an idea"],["Am Wochenende besuchen wir Oma","At the weekend we visit grandma"]],
+  d:[["Was machen wir am Wochenende?","What are we doing at the weekend?","Wir besuchen Oma und Opa.","We visit grandma and grandpa."],["Hast du Lust auf ein Spiel?","Do you feel like a game?","Ja, gute Idee!","Yes, good idea!"],["Kommst du mit oder bleibst du hier?","Are you coming or staying here?","Ich bleibe lieber hier.","I would rather stay here."]]},
+ {t:"What I think",e:"💭",w:[["💭","Ich finde","I think / find"],["🤔","Ich glaube","I believe"],["✅","Stimmt!","That's right!"],["😲","Wirklich?","Really?"],["😮","Echt?","For real?"],["👍","Na klar","Sure"],["🤷","Keine Ahnung","No idea"],["😶","Egal","Doesn't matter"]],
+  s:[["Ich finde das lustig","I think that is funny"],["Ich glaube, es regnet","I think it is raining"]],
+  d:[["Wie findest du den Film?","What do you think of the film?","Ich finde ihn lustig.","I think it is funny."],["Wo ist mein Handy?","Where is my phone?","Keine Ahnung.","No idea."],["Hilfst du mir?","Will you help me?","Na klar!","Sure!"]]},
+ {t:"Help with words",e:"🆘",w:[["🗯️","Wie sagt man…?","How do you say…?"],["📖","Was heißt das?","What does that mean?"],["🔁","Noch mal, bitte","Again, please"],["🐌","Langsamer, bitte","Slower, please"],["💡","Ich verstehe","I understand"],["😵","Ich verstehe nicht","I don't understand"],["🇩🇪","auf Deutsch","in German"],["🔤","das Wort","word"]],
+  s:[["Wie sagt man das auf Deutsch?","How do you say that in German?"],["Ich verstehe das Wort nicht","I don't understand the word"]],
+  d:[["Verstehst du mich?","Do you understand me?","Nein, langsamer, bitte.","No, slower, please."],["Was heißt „dog“ auf Deutsch?","What is “dog” in German?","Das heißt „Hund“.","It is “Hund”."],["Alles klar?","Everything clear?","Ja, ich verstehe.","Yes, I understand."]]},
+ {t:"Chatting",e:"🗨️",w:[["🌇","Wie war dein Tag?","How was your day?"],["🪞","Und du?","And you?"],["📣","Erzähl mal!","Tell me!"],["👋","Bis später","See you later"],["🌅","Bis morgen","See you tomorrow"],["😴","Schlaf gut","Sleep well"],["🎈","Viel Spaß","Have fun"],["🍀","Viel Glück","Good luck"]],
+  s:[["Mein Tag war sehr gut","My day was very good"],["Bis morgen, schlaf gut!","See you tomorrow, sleep well!"]],
+  d:[["Wie war dein Tag?","How was your day?","Mein Tag war toll. Und du?","My day was great. And you?"],["Gute Nacht!","Good night!","Gute Nacht, schlaf gut!","Good night, sleep well!"],["Ich gehe jetzt spielen.","I am going to play now.","Viel Spaß!","Have fun!"]]}
+]}];
+const PAL=[["🧱","der Block"],["🪨","der Stein"],["🪵","das Holz"],["🌳","der Baum"],["💎","der Diamant"],["🚪","die Tür"],["🪟","das Fenster"],["🔥","das Feuer"],["🚀","die Rakete"],["🤖","der Roboter"],["🛸","das Ufo"],["⭐","der Stern"],["🐷","das Schwein"],["🏰","die Burg"]];
+const PRAISE=["Super!","Sehr gut!","Richtig!","Toll!","Klasse!","Genau!"];
+
+// ---------- State ----------
+let S={done:{},blocks:5,base:{},last:"",streak:0};
+try{const x=JSON.parse(localStorage.getItem("md1"));if(x)S=Object.assign(S,x)}catch(e){}
+function save(){try{localStorage.setItem("md1",JSON.stringify(S))}catch(e){}}
+const $=document.getElementById("app");
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const key=(p,m)=>p+"-"+m;
+const known=()=>{let n=0;P.forEach((pl,p)=>pl.m.forEach((ms,m)=>{if(key(p,m) in S.done)n+=ms.w.length}));return n};
+const stars=()=>Object.values(S.done).reduce((a,b)=>a+b,0);
+
+// ---------- Sound ----------
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.85;
+ const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-").startsWith("de"));if(v)u.voice=v;
+ speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let AC;function beep(f,d,ty){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=ty||"sine";o.frequency.value=f;o.connect(g);g.connect(AC.destination);
+ g.gain.setValueAtTime(.15,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const good=()=>{beep(660,.12);setTimeout(()=>beep(990,.18),110)};
+const bad=()=>beep(180,.25,"triangle");
+
+function hdr(back){return `<div class="top"><span>${back?`<button onclick="home()">←</button>`:"🤖 Mission Deutsch"}</span>
+<span><span class="pill">⭐ ${stars()}</span><span class="pill">🧱 ${S.blocks}</span><span class="pill">🔥 ${S.streak}</span></span></div>`}
+
+// ---------- Parent status ----------
+function statusData(){const st=[],g=[];let w=0;P.forEach((pl,p)=>{g.push(pl.m.length);pl.m.forEach((ms,m)=>{const k=key(p,m);st.push(S.done[k]||0);if(k in S.done)w+=ms.w.length})});
+ return{a:"mission",d:st.join(""),g:g.join("."),s:S.streak||0,w:w,l:DKStatus.days(S),ld:S.last?DKStatus.iso(new Date(S.last)):"",t:Math.floor(Date.now()/6e4)}}
+function parents(){clearInterval(G.timer);$.innerHTML=hdr(1)+`<div class="scroll">${window.DKStatus?DKStatus.html(statusData()):"<p>Der Status braucht einmal einen Start mit Internet.</p>"}</div>`}
+
+// ---------- Home ----------
+function unlocked(p,m){if(m>0)return key(p,m-1) in S.done;if(p===0)return true;return key(p-1,P[p-1].m.length-1) in S.done}
+function home(){clearInterval(G.timer);
+ let h=hdr()+`<div class="scroll"><div class="robo"><b>🤖</b><span>Hallo! I am <b style="font-size:16px">Robo</b>. I only speak German. Help me fly from planet to planet!<br>📚 You know <b style="font-size:16px">${known()}</b> German words.</span></div>`;
+ P.forEach((pl,p)=>{const open=unlocked(p,0);
+  if(p===0)h+=`<h2>Kurs 1 · First words</h2>`;if(pl.k===2&&!P[p-1].k)h+=`<h2>Kurs 2 · Talk with Robo</h2>`;
+  h+=`<div class="planet ${open?"":"locked"}"><h2 style="margin-top:0">${pl.e} ${pl.n} ${open?"":"🔒"}</h2><div class="ms">`;
+  pl.m.forEach((ms,m)=>{const d=S.done[key(p,m)],u=unlocked(p,m);
+   h+=`<button class="m ${d?"done":u?"":"lock"}" ${u?`onclick="startMission(${p},${m})"`:""}><span>${u?ms.e:"🔒"}</span>${ms.t}<br>${d?"⭐".repeat(d):"&nbsp;"}</button>`});
+  h+=`</div>${pl.m.every((_,m)=>key(p,m) in S.done)?"":`<button class="m" style="width:100%;margin-top:8px;background:#7a4bd6" onclick="ptest(${p})">⚡ I know this already – take the test</button>`}</div>`});
+ const any=Object.keys(S.done).length>0;
+ h+=`<button class="big alt" onclick="${any?"startGame()":"alert('Finish your first mission to unlock!')"}">☄️ Asteroid Blast ${any?"":"🔒"}</button>
+ <button class="big" onclick="${any?"review()":"alert('Finish your first mission to unlock!')"}">🔁 Quick review ${any?"":"🔒"}</button>
+ <button class="big grn" onclick="base()">🏗️ Build my space base</button>
+ <button class="big" style="background:#ffffff26;color:inherit;font-size:16px" onclick="parents()">👪 Für Eltern: Status</button>
+ <p class="sub"><small>Grown-ups: for sound, install the German voice under Android Settings → Text-to-speech.</small></p></div>`;
+ $.innerHTML=h}
+
+// ---------- Mission ----------
+let M={};
+function startMission(p,m){const ms=P[p].m[m];M={p,m,ms,i:0,miss:0,q:[],n:0};learn()}
+function review(){const all=[];P.forEach((pl,p)=>pl.m.forEach((ms,m)=>{if(key(p,m) in S.done)all.push(...ms.w)}));
+ const seen={},w=[];sh(all).forEach(x=>{if(w.length<8&&!seen[x[0]]&&!seen[x[1]]&&!seen[x[2]]){seen[x[0]]=seen[x[1]]=seen[x[2]]=1;w.push(x)}});
+ if(w.length<4)return;M={review:1,ms:{w,t:"Review"},i:w.length-1,miss:0,q:[],n:0};nextLearn()}
+function ptest(p){const seen={},w=[];sh(P[p].m.flatMap(ms=>ms.w)).forEach(x=>{if(w.length<12&&!seen[x[0]]&&!seen[x[1]]&&!seen[x[2]]){seen[x[0]]=seen[x[1]]=seen[x[2]]=1;w.push(x)}});
+ M={test:p,ms:{w,t:"Test"},i:w.length-1,miss:0,q:[],n:0};nextLearn()}
+function testEnd(){const p=M.test,ok=M.miss<=2;
+ if(ok){P[p].m.forEach((_,m)=>{const k=key(p,m);S.done[k]=Math.max(S.done[k]||0,1)});S.blocks+=5;save();good();speak("Super!")}
+ $.innerHTML=hdr(1)+`<div class="fin">${ok?"⚡":"🛠️"}</div><h1>${ok?"Test passed!":"Not yet!"}</h1>
+ <p class="sub">${ok?`${P[p].n} is complete and the next planet is open. You earned 🧱 5 blocks.`:`${M.miss} mistakes – 2 are allowed. Fly the missions on ${P[p].n} or try again.`}</p>
+ <button class="big" onclick="home()">Back to the planets</button>${ok?"":`<button class="big alt" onclick="ptest(${p})">Try again</button>`}`}
+function learn(){const w=M.ms.w[M.i];speak(w[1]);
+ $.innerHTML=hdr(1)+`<div class="bar"><i style="width:${M.i/M.ms.w.length*100}%"></i></div>
+ <p class="sub">New words – tap the card to hear Robo say it</p>
+ <div class="card" onclick="speak('${w[1].replace(/'/g,"\\'")}')"><div class="e">${w[0]}</div><div class="de">${w[1]}</div><div class="en">${w[2]}</div><div style="font-size:26px;margin-top:8px">🔊</div></div>
+ <button class="big" onclick="nextLearn()">${M.i<M.ms.w.length-1?"Next →":"Start mission 🚀"}</button>`}
+function nextLearn(){if(++M.i<M.ms.w.length)return learn();
+ const ty=["pic","listen","de"];
+ M.q=sh(M.ms.w).map((w,i)=>({ty:ty[i%3],w}));
+ (M.ms.s||[]).forEach(s=>M.q.push({ty:"build",s}));
+ (M.ms.d||[]).forEach(d=>M.q.push({ty:"talk",w:d}));
+ M.tot=M.q.length;M.n=0;ask()}
+function ask(){if(!M.q.length)return finish();
+ const q=M.q[0];M.cur=q;let h=hdr(1)+`<div class="bar"><i style="width:${M.n/M.tot*100}%"></i></div>`;
+ if(q.ty==="build"){M.pick=[];M.pool=sh(q.s[0].split(" ")).map((t,i)=>({t,i}));return drawBuild()}
+ if(q.ty==="talk"){const opts=sh(M.ms.d);M.opts=opts;speak(q.w[0]);
+  h+=`<div class="robo" onclick="speak(M.cur.w[0])"><b>🤖</b><span><b style="font-size:22px">${q.w[0]}</b> 🔊<br><small>${q.w[1]}</small></span></div><div class="qs">What do you answer?</div>
+  <div class="opts" style="grid-template-columns:1fr">`+opts.map((o,i)=>`<button class="o" style="min-height:64px" id="o${i}" onclick="pick(${i})">${o[2]}<br><small>${o[3]}</small></button>`).join("")+`</div>`;
+  return $.innerHTML=h}
+ const opts=sh([q.w,...sh(M.ms.w.filter(x=>x!==q.w)).slice(0,3)]);M.opts=opts;
+ if(q.ty==="pic"){speak(q.w[1]);h+=`<div class="q" onclick="speak(M.cur.w[1])">${q.w[1]} 🔊</div><div class="qs">What does it mean?</div>`}
+ if(q.ty==="listen"){speak(q.w[1]);h+=`<div class="q" onclick="speak(M.cur.w[1])" style="font-size:64px">🔊</div><div class="qs">Listen! Tap to hear again. Which one is it?</div>`}
+ if(q.ty==="de"){h+=`<div class="q">${q.w[0]} ${q.w[2]}</div><div class="qs">How does Robo say it?</div>`}
+ h+=`<div class="opts">`+opts.map((o,i)=>`<button class="o" id="o${i}" onclick="pick(${i})">${q.ty==="de"?o[1]:`<span class="e">${o[0]}</span>${o[2]}`}</button>`).join("")+`</div>`;
+ $.innerHTML=h}
+function pick(i){if(M.lock)return;const q=M.cur,ok=M.opts[i]===q.w,el=document.getElementById("o"+i);
+ if(ok){M.lock=1;el.classList.add("ok");good();if(q.ty==="de")speak(q.w[1]);if(q.ty==="talk")speak(q.w[2]);M.q.shift();M.n++;setTimeout(()=>{M.lock=0;ask()},q.ty==="talk"?2200:q.ty==="de"?1100:600)}
+ else{el.classList.add("no");bad();if(!q.again){q.again=1;M.miss++;M.q.push({ty:q.ty,w:q.w,again:1});M.tot++}}}
+function drawBuild(){const q=M.cur;
+ $.innerHTML=hdr(1)+`<div class="bar"><i style="width:${M.n/M.tot*100}%"></i></div>
+ <div class="q" style="font-size:24px">${q.s[1]}</div><div class="qs">Build the German sentence</div>
+ <div class="tiles ans">${M.pick.map((t,k)=>`<button class="t" onclick="unpick(${k})">${t.t}</button>`).join("")}</div>
+ <div class="tiles">${M.pool.map((t,k)=>`<button class="t" onclick="tile(${k})">${t.t}</button>`).join("")}</div>
+ <button class="big alt" onclick="speak(M.cur.s[0])">🔊 Hint: listen</button>`}
+function tile(k){M.pick.push(M.pool.splice(k,1)[0]);
+ if(!M.pool.length){const q=M.cur;if(M.pick.map(t=>t.t).join(" ")===q.s[0]){good();speak(q.s[0]);M.q.shift();M.n++;drawBuild();return setTimeout(ask,1800)}
+  bad();M.miss++;M.pool=sh(M.pick);M.pick=[]}
+ drawBuild()}
+function unpick(k){M.pool.push(M.pick.splice(k,1)[0]);drawBuild()}
+function finish(){if(M.test!=null)return testEnd();const st=M.miss===0?3:M.miss<=2?2:1;let earn=2;
+ if(!M.review){const k=key(M.p,M.m),first=!(k in S.done);S.done[k]=Math.max(S.done[k]||0,st);earn=first?4:1}S.blocks+=earn;const d0=!M.review&&M.ms.d&&M.ms.d[0];
+ const d=new Date().toDateString();if(S.last!==d){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=d}if(window.DKStatus)DKStatus.log(S);
+ save();const pr=PRAISE[Math.random()*PRAISE.length|0];speak(pr);good();
+ $.innerHTML=hdr(1)+`<div class="scroll"><div class="fin">🚀</div><h1>${pr}</h1><p class="sub">${M.review?"Review":"Mission"} complete!</p>
+ <h1>${"⭐".repeat(st)}</h1><p class="sub">You earned 🧱 ${earn} blocks for your space base</p>
+ ${d0?`<div class="robo"><b>🏠</b><span><b style="font-size:16px">Real-life mission:</b> ask a grown-up to say<br>„${d0[0]}“ – and you answer<br>„${d0[2]}“</span></div>`:""}
+ <button class="big" onclick="home()">Back to the planets</button>
+ <button class="big alt" onclick="startGame()">☄️ Play Asteroid Blast</button>
+ <button class="big grn" onclick="base()">🏗️ Build</button></div>`}
+
+// ---------- Asteroid Blast ----------
+let G={};
+function startGame(){const sets=[];P.forEach((pl,p)=>pl.m.forEach((ms,m)=>{if(key(p,m) in S.done)sets.push(ms.w)}));
+ if(!sets.length)return home();G={sets,round:0,hits:0,timer:0};
+ $.innerHTML=hdr(1)+`<div class="q" id="gq"></div><div class="qs" id="gs"></div><div id="sky"></div>`;wave()}
+function wave(){clearInterval(G.timer);const sky=document.getElementById("sky");if(!sky)return;
+ if(G.round>=10){const earn=Math.floor(G.hits/3);S.blocks+=earn;save();speak("Super!");
+  return $.innerHTML=hdr(1)+`<div class="fin">☄️</div><h1>${G.hits} / 10 hits!</h1><p class="sub">You earned 🧱 ${earn} blocks</p>
+  <button class="big" onclick="startGame()">Play again</button><button class="big grn" onclick="base()">🏗️ Build</button><button class="big alt" onclick="home()">Planets</button>`}
+ G.round++;const set=G.sets[Math.random()*G.sets.length|0],three=sh(set).slice(0,3),tg=three[Math.random()*3|0];G.tg=tg;G.over=0;
+ document.getElementById("gq").textContent=tg[1];document.getElementById("gs").textContent=`Blast the right asteroid!  ${G.round}/10  💥 ${G.hits}`;speak(tg[1]);
+ sky.innerHTML="";const W=sky.clientWidth,H=sky.clientHeight;
+ three.forEach((w,i)=>{const b=document.createElement("button");b.className="ast";b.textContent=w[0];
+  b.style.left=(i*(W-84)/2)+"px";b.dataset.y=-90-i*50;b.onclick=()=>{if(G.over)return;
+   if(w===tg){G.over=1;G.hits++;good();b.classList.add("boom");setTimeout(wave,500)}else{bad();b.style.opacity=.3}};sky.appendChild(b)});
+ const speed=Math.max(1.2,H/260);
+ G.timer=setInterval(()=>{if(G.over)return;let end=0;sky.querySelectorAll(".ast").forEach(b=>{const y=+b.dataset.y+speed;b.dataset.y=y;b.style.top=y+"px";if(y>H)end=1});
+  if(end){G.over=1;bad();setTimeout(wave,300)}},30)}
+
+// ---------- Base builder ----------
+let sel=0;
+function base(){clearInterval(G.timer);let h=hdr(1)+`<div class="scroll"><p class="sub">Pick a block, then tap the grid. Tap a block again to take it back.</p><div class="grid">`;
+ for(let i=0;i<63;i++)h+=`<button class="c" onclick="cell(${i})">${S.base[i]||""}</button>`;
+ h+=`</div><div class="pal">`+PAL.map((p,i)=>`<button class="p ${i===sel?"sel":""}" onclick="sel=${i};speak(PAL[${i}][1]);base()">${p[0]}</button>`).join("")+`</div>
+ <div class="q" style="font-size:24px">${PAL[sel][0]} ${PAL[sel][1]}</div>
+ <p class="sub">${S.blocks?`You have 🧱 ${S.blocks} blocks`:"No blocks left – fly a mission to earn more!"}</p></div>`;
+ $.innerHTML=h}
+function cell(i){if(S.base[i]){delete S.base[i];S.blocks++}else if(S.blocks>0){S.base[i]=PAL[sel][0];S.blocks--;speak(PAL[sel][1])}else{bad();return}
+ save();base()}
+
+try{speechSynthesis.getVoices()}catch(e){}
+home();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})</script>
+</body>
+</html>

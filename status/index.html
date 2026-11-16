@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3f0ff">
+<link rel="icon" href="icon-192.png">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deutschkurs – Status</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f0ff;color:#1a1730;font-family:system-ui,Roboto,sans-serif;line-height:1.45}
+#app{max-width:620px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:24px;margin:6px 0 2px}
+.mut{opacity:.7;font-size:14px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 1px 4px #0001;border-top:6px solid var(--c)}
+.card h2{font-size:20px;margin:0}
+.new{display:inline-block;background:#16a34a;color:#fff;border-radius:10px;padding:2px 9px;font-size:13px;font-weight:700;margin-left:6px;vertical-align:middle}
+.old{background:#fef3c7;border-radius:10px;padding:8px 10px;font-size:14px;margin:8px 0}
+.bar{height:14px;background:#e7e3f7;border-radius:8px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--c)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.kp div{background:#f6f4fd;border-radius:12px;padding:8px 4px;text-align:center;font-size:12px}
+.kp b{display:block;font-size:21px}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:6px 0 2px}
+.days i{display:block;aspect-ratio:1;border-radius:5px;background:#e7e3f7;font-style:normal;font-size:11px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center}
+.days i.on{background:var(--c)}
+.dl{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;font-size:10px;text-align:center;opacity:.6}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
+td{padding:5px 0;border-top:1px solid #eee}
+td:nth-child(2),td:nth-child(3){text-align:right;white-space:nowrap;padding-left:10px}
+.st{color:#d99a00}
+button{font-family:inherit;border:0;border-radius:10px;background:#eee;padding:8px 12px;font-size:14px;margin-top:10px;cursor:pointer}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;font-size:14px}
+ol{padding-left:20px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+"use strict";
+var C={
+ mission:{t:"🚀 Mission Deutsch",c:"#3b49c9",w:["Planet Hallo","Planet Rakete","Planet Zuhause","Planet Block","Planet Ich & Du","Planet Zeit","Planet Freunde","Planet Lecker","Planet Stadt","Planet Abenteuer","Planet Geschichten","Planet Gespräch"]},
+ luna:{t:"🦄 Luna lernt Deutsch",c:"#ff5fa8",w:["Einhornland","Farbenland","Kleiderland","Familienland","Zahlenland","Tierland","Leckerland","Spielland"]},
+ remix:{t:"🎧 Deutsch Remix",c:"#7c5cf0",w:["Backstage","Online","Chefküche","Atelier","Halbgötter"]}
+};
+var KEY="dk-status",D={},fresh="";
+try{D=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){D={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function p2(n){return(n<10?"0":"")+n}
+function dm(d){return p2(d.getDate())+"."+p2(d.getMonth()+1)+"."}
+function dmt(d){return dm(d)+" "+p2(d.getHours())+":"+p2(d.getMinutes())+" Uhr"}
+function isoDe(s){var m=/^(\d+)-(\d+)-(\d+)$/.exec(s||"");return m?m[3]+"."+m[2]+"."+m[1]:"noch nie"}
+
+// ---- take over a scanned status from the address ----
+(function(){var h=location.hash.slice(1);if(!h)return;var q=new URLSearchParams(h),a=q.get("a")||"";
+ if(!/^[a-z]{2,12}$/.test(a)||!/^[0-3]+$/.test(q.get("d")||""))return;
+ var s={d:q.get("d"),g:(q.get("g")||"").split(".").map(Number).filter(function(n){return n>0}),s:+q.get("s")||0,w:+q.get("w")||0,
+  l:/^\d{14}$/.test(q.get("l")||"")?q.get("l"):"00000000000000",ld:/^\d{4}-\d\d-\d\d$/.test(q.get("ld")||"")?q.get("ld"):"",t:(+q.get("t")||Math.floor(Date.now()/6e4))};
+ var e=D[a]||{};if(e.cur&&e.cur.t!==s.t)e.prev=e.cur;e.cur=s;D[a]=e;save();fresh=a;
+ try{history.replaceState(null,"",location.pathname)}catch(x){}})();
+
+function count(d){return d.replace(/0/g,"").length}
+function sum(d){var n=0;for(var i=0;i<d.length;i++)n+=+d[i];return n}
+function card(a){var e=D[a],s=e.cur,cf=C[a]||{t:a,c:"#666",w:[]},n=s.d.length,done=count(s.d),st=sum(s.d),when=new Date(s.t*6e4);
+ var age=Math.floor((Date.now()-s.t*6e4)/864e5),wk=count(s.l.slice(0,7));
+ var h='<div class="card" style="--c:'+cf.c+'"><h2>'+esc(cf.t)+(fresh===a?'<span class="new">neu übertragen</span>':'')+'</h2><div class="mut">Stand vom '+dmt(when)+'</div>';
+ if(age>=3)h+='<div class="old">Dieser Stand ist '+age+' Tage alt. Für aktuelle Zahlen den Code im Kurs neu scannen.</div>';
+ h+='<div class="bar"><i style="width:'+(100*done/n)+'%"></i></div><div class="mut">'+done+' von '+n+' Lektionen ('+Math.round(100*done/n)+' %)</div>';
+ if(e.prev){var dd=done-count(e.prev.d),dw=s.w-e.prev.w;h+='<div class="mut">Seit dem Scan vom '+dm(new Date(e.prev.t*6e4))+': <b>'+(dd>=0?"+":"")+dd+' Lektionen</b>, '+(dw>=0?"+":"")+dw+' Wörter</div>'}
+ h+='<div class="kp"><div><b>'+s.w+'</b>Wörter</div><div><b class="st">'+st+'</b>von '+n*3+' Sternen</div><div><b>'+wk+'/7</b>Tage geübt</div><div><b>'+(s.ld?esc(isoDe(s.ld).slice(0,6)):"–")+'</b>zuletzt geübt</div></div>';
+ h+='<div class="mut">Übungen pro Tag, 14 Tage bis zum Stand (rechts = Tag des Scans)</div><div class="days">';
+ var lab="",wd=["So","Mo","Di","Mi","Do","Fr","Sa"];
+ for(var i=13;i>=0;i--){var c=+s.l[i],d=new Date(s.t*6e4);d.setDate(d.getDate()-i);h+='<i class="'+(c?"on":"")+'">'+(c||"")+'</i>';lab+='<span>'+wd[d.getDay()]+'</span>'}
+ h+='</div><div class="dl">'+lab+'</div>';
+ if(s.l==="00000000000000"&&s.ld)h+='<div class="mut">Die Tagesübersicht wird erst seit dem Update vom 16.11.2026 aufgezeichnet.</div>';
+ h+='<details><summary>Nach Stufen</summary><table>';var p=0;
+ (s.g.length?s.g:[n]).forEach(function(len,i){var part=s.d.substr(p,len);p+=len;h+='<tr><td>'+esc(cf.w[i]||("Stufe "+(i+1)))+'</td><td>'+count(part)+' / '+len+'</td><td class="st">'+part.split("").map(function(x){return x==="0"?"·":"★".repeat(+x)}).join(" ")+'</td></tr>'});
+ h+='</table></details><button data-del="'+esc(a)+'">Diesen Stand entfernen</button></div>';return h}
+function draw(){var ks=Object.keys(D).filter(function(k){return D[k]&&D[k].cur});
+ ks.sort(function(a,b){return Object.keys(C).indexOf(a)-Object.keys(C).indexOf(b)});
+ var h='<h1>Deutschkurs – Status</h1><div class="mut">Übersicht für Eltern. Die Daten liegen nur auf diesem Gerät.</div>';
+ ks.forEach(function(k){h+=card(k)});
+ h+='<div class="card" style="--c:#999"><h2>'+(ks.length?"Stand aktualisieren":"Noch kein Stand übertragen")+'</h2><ol><li>Im Kurs des Kindes auf <b>„👪 Für Eltern“</b> tippen.</li><li>Den angezeigten QR-Code mit der Kamera dieses Handys scannen und den Link öffnen.</li><li>Der Stand erscheint hier. Für jedes Kind einmal wiederholen.</li></ol><div class="mut">Die Kurse senden nichts von selbst: Jeder Scan ist eine Momentaufnahme. Diese Seite am besten zum Startbildschirm hinzufügen.</div></div>';
+ document.getElementById("app").innerHTML=h}
+document.addEventListener("click",function(e){var a=e.target.getAttribute&&e.target.getAttribute("data-del");if(a&&confirm("Diesen Stand wirklich entfernen?")){delete D[a];save();draw()}});
+draw();
+})();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})</script>
+</body>
+</html>
